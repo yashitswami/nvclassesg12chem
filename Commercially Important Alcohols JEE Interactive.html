@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commercially Important Alcohols — JEE Interactive Lab</title>
+<style>
+:root{
+  --ink:#1a2b2f;          /* deep teal-black ink */
+  --paper:#f4efe1;        /* aged lab-notebook paper */
+  --paper2:#ece4d0;
+  --flask:#1f8a70;        /* reagent green */
+  --flask-d:#0f5f4c;
+  --amber:#d98324;        /* bromine/amber liquid */
+  --crimson:#9b2226;      /* warning / poison red */
+  --cobalt:#2b50aa;       /* cobalt catalyst blue */
+  --line:#c9bda0;
+  --gold:#caa24a;
+  --shadow:rgba(31,43,47,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  background:
+    radial-gradient(circle at 12% 8%, #fbf7ec 0%, transparent 40%),
+    radial-gradient(circle at 88% 92%, #f0e8d4 0%, transparent 45%),
+    var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* faint grid like graph paper */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.30;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Georgia",serif;letter-spacing:.3px;line-height:1.15}
+.mono{font-family:"Courier New",monospace}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;text-align:center;padding:70px 20px 50px;
+  background:linear-gradient(180deg,var(--flask-d),var(--flask));
+  color:#f4efe1;overflow:hidden;border-bottom:4px solid var(--gold);
+}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero .eyebrow{font-family:"Courier New",monospace;letter-spacing:5px;text-transform:uppercase;
+  font-size:.8rem;opacity:.85;margin-bottom:14px}
+.hero p.sub{max-width:680px;margin:14px auto 0;font-size:1.05rem;opacity:.94}
+.hero .badge{display:inline-block;margin-top:22px;background:var(--amber);color:#3a1d00;
+  font-family:"Courier New",monospace;font-weight:bold;padding:7px 18px;border-radius:30px;
+  letter-spacing:1px;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* floating bubbles */
+.bubble{position:absolute;border-radius:50%;background:rgba(244,239,225,.18);
+  border:1px solid rgba(244,239,225,.3);animation:rise linear infinite;bottom:-60px}
+@keyframes rise{to{transform:translateY(-130vh) rotate(40deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bubble{display:none}}
+
+/* ---------- PROGRESS ---------- */
+.progress-rail{position:sticky;top:0;z-index:40;height:6px;background:var(--paper2)}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .25s}
+
+/* ---------- NAV ---------- */
+nav.toc{position:sticky;top:6px;z-index:30;background:rgba(244,239,225,.95);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px var(--shadow)}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;max-width:1080px;margin:0 auto;padding:8px 12px;justify-content:center}
+nav.toc a{font-family:"Courier New",monospace;font-size:.74rem;text-transform:uppercase;letter-spacing:1px;
+  color:var(--flask-d);text-decoration:none;padding:6px 11px;border:1px solid transparent;border-radius:6px;transition:.2s}
+nav.toc a:hover,nav.toc a:focus{background:var(--flask);color:#fff;outline:none}
+
+/* ---------- SECTIONS ---------- */
+section{padding:48px 0 12px}
+.card{background:rgba(255,253,247,.78);border:1px solid var(--line);border-radius:14px;
+  padding:26px 28px;margin:18px 0;box-shadow:0 6px 22px var(--shadow)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sec-num{font-family:"Courier New",monospace;background:var(--ink);color:var(--paper);
+  width:42px;height:42px;display:grid;place-items:center;border-radius:9px;font-weight:bold;flex:none}
+h2{font-size:1.7rem;color:var(--flask-d)}
+h3{font-size:1.18rem;color:var(--ink);margin:16px 0 6px}
+p{margin:9px 0}
+.lead{font-size:1.06rem}
+ul.clean,ol.clean{margin:8px 0 8px 22px}
+ul.clean li,ol.clean li{margin:5px 0}
+mark{background:linear-gradient(transparent 55%,#f5d77e 55%);padding:0 2px}
+.term{color:var(--flask-d);font-weight:bold}
+.poison{color:var(--crimson);font-weight:bold}
+.pill{display:inline-block;background:var(--paper2);border:1px solid var(--line);border-radius:20px;
+  padding:3px 12px;font-family:"Courier New",monospace;font-size:.78rem;margin:3px 4px 3px 0}
+
+/* reaction box */
+.rxn{background:#fffdf4;border:1px dashed var(--flask);border-radius:10px;padding:14px 16px;margin:12px 0;
+  font-family:"Courier New",monospace;font-size:.92rem;overflow-x:auto;text-align:center}
+.rxn .cond{color:var(--cobalt);font-size:.8rem}
+/* stacked arrow-with-condition (condition sits ABOVE the arrow) */
+.rxn .overarrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1}
+.rxn .overarrow .top{font-size:.72rem;color:var(--cobalt);white-space:nowrap}
+.rxn .overarrow .bar{font-size:1.25rem;color:var(--amber);font-weight:bold;margin-top:-2px}
+.arrow{color:var(--amber);font-weight:bold;font-size:1.1rem;padding:0 6px}
+sub{font-size:.72em}
+
+/* two-column compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.compare .col{border-radius:12px;padding:16px 18px;color:#fff}
+.col.meoh{background:linear-gradient(160deg,#7a1f22,var(--crimson))}
+.col.etoh{background:linear-gradient(160deg,var(--flask-d),var(--flask))}
+.col h3{color:#fff;margin-top:0;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:6px}
+.col ul{list-style:none}
+.col li{padding:4px 0 4px 22px;position:relative;font-size:.94rem}
+.col li::before{content:"▸";position:absolute;left:0;opacity:.8}
+@media(max-width:680px){.compare{grid-template-columns:1fr}}
+
+/* molecule viewer */
+.mol-stage{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin:18px 0}
+.mol-card{background:#0d2a25;border-radius:14px;padding:14px;text-align:center;color:#cfe9df;width:230px}
+.mol-card svg{display:block;margin:0 auto 8px}
+.atom{transition:.3s}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+
+/* ---------- GENERIC INTERACTIVE ---------- */
+.game{background:linear-gradient(180deg,#fffdf6,#f7f0df);border:2px solid var(--flask);
+  border-radius:16px;padding:24px;margin:22px 0;box-shadow:0 8px 26px var(--shadow)}
+.game h3{color:var(--flask-d);font-size:1.35rem;margin-top:0;display:flex;align-items:center;gap:10px}
+.game .ico{font-size:1.4rem}
+.btn{font-family:"Courier New",monospace;font-weight:bold;letter-spacing:.5px;cursor:pointer;
+  background:var(--flask);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:.85rem;transition:.18s}
+.btn:hover{background:var(--flask-d);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--flask-d);border:1.5px solid var(--flask)}
+.btn.amber{background:var(--amber)}.btn.amber:hover{background:#b86c14}
+.feedback{margin-top:12px;font-weight:bold;min-height:24px}
+.ok{color:var(--flask-d)}.no{color:var(--crimson)}
+
+/* ===== DRAG & DROP (uses) ===== */
+.dd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.dd-wrap{grid-template-columns:1fr}}
+.dd-bank{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:60px}
+.chip{background:var(--ink);color:var(--paper);padding:7px 13px;border-radius:8px;cursor:grab;
+  font-size:.86rem;user-select:none;box-shadow:0 3px 8px var(--shadow);transition:.15s}
+.chip:active{cursor:grabbing}
+.chip.dragging{opacity:.4}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:130px;background:rgba(255,255,255,.4)}
+.bin.meoh{border-color:var(--crimson)}.bin.etoh{border-color:var(--flask)}
+.bin h4{font-family:"Georgia";margin-bottom:8px;text-align:center}
+.bin.over{background:#fff6df;border-style:solid}
+.bin .chip{cursor:default;margin:4px}
+.chip.correct{background:var(--flask-d)}
+.chip.wrong{background:var(--crimson)}
+
+/* ===== MATCH (catalysts) ===== */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-item{padding:11px 14px;border-radius:9px;border:1.5px solid var(--line);background:#fff;cursor:pointer;
+  font-size:.88rem;transition:.15s;text-align:center}
+.match-item:hover{border-color:var(--flask)}
+.match-item.sel{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.match-item.done{background:var(--flask);color:#fff;border-color:var(--flask);cursor:default;opacity:.65}
+.match-item.err{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ===== FLASHCARD ===== */
+.deck{perspective:1200px;max-width:440px;margin:0 auto}
+.flashcard{position:relative;height:200px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s}
+.flashcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;
+  padding:20px;text-align:center;box-shadow:0 6px 20px var(--shadow)}
+.face.front{background:linear-gradient(160deg,var(--flask),var(--flask-d));color:#fff;font-size:1.15rem}
+.face.back{background:linear-gradient(160deg,#fff,#f3ead4);color:var(--ink);transform:rotateY(180deg);font-size:1rem}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+
+/* ===== CROSSWORD ===== */
+.cw-layout{display:grid;grid-template-columns:auto 1fr;gap:22px}
+@media(max-width:760px){.cw-layout{grid-template-columns:1fr}}
+.cw-grid{display:grid;gap:2px;background:var(--ink);padding:2px;border-radius:6px;width:max-content}
+.cw-cell{width:34px;height:34px;position:relative;background:#fff}
+.cw-cell.block{background:transparent;visibility:hidden}
+.cw-cell input{width:100%;height:100%;border:none;text-align:center;text-transform:uppercase;
+  font-family:"Courier New",monospace;font-weight:bold;font-size:1rem;background:transparent;color:var(--ink)}
+.cw-cell input:focus{background:#fdeecb;outline:2px solid var(--amber)}
+.cw-cell.correct input{color:var(--flask-d)}
+.cw-num{position:absolute;top:1px;left:2px;font-size:.55rem;font-family:"Courier New";color:var(--crimson)}
+.cw-clues h4{margin:10px 0 4px;color:var(--flask-d)}
+.cw-clues ol{margin-left:20px;font-size:.86rem}
+.cw-clues li{margin:5px 0}
+
+/* ===== FILL BLANK / SEQUENCE ===== */
+.blank{display:inline-block;border-bottom:2px solid var(--amber);min-width:90px;text-align:center;
+  font-family:"Courier New";color:var(--flask-d);font-weight:bold}
+.seq-list{list-style:none;counter-reset:s}
+.seq-item{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;cursor:grab;
+  display:flex;align-items:center;gap:12px}
+.seq-item .seq-txt{flex:1}
+.seq-item .seq-btns{display:flex;gap:5px;flex:none}
+.seq-move{font-family:"Courier New";cursor:pointer;background:var(--paper2);border:1px solid var(--line);
+  color:var(--flask-d);width:30px;height:30px;border-radius:7px;font-size:.8rem;line-height:1;transition:.15s}
+.seq-move:hover:not(:disabled){background:var(--flask);color:#fff}
+.seq-move:disabled{opacity:.3;cursor:default}
+.seq-item .grip{color:var(--line);font-size:1.2rem}
+.seq-item.dragging{opacity:.4}
+
+/* ===== QUIZ ===== */
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 4px 14px var(--shadow)}
+.q-num{font-family:"Courier New";color:var(--amber);font-weight:bold;font-size:.8rem;letter-spacing:1px}
+.q-text{font-size:1.04rem;font-weight:600;margin:6px 0 12px}
+.q-tag{float:right;font-family:"Courier New";font-size:.66rem;background:var(--paper2);color:var(--flask-d);
+  padding:2px 9px;border-radius:12px;letter-spacing:1px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:9px;padding:11px 14px;margin:7px 0;cursor:pointer;font-size:.94rem;font-family:inherit;transition:.15s}
+.opt:hover{border-color:var(--flask);background:#fffdf4}
+.opt.correct{background:#d9efe5;border-color:var(--flask-d);color:var(--flask-d);font-weight:bold}
+.opt.wrong{background:#f3dada;border-color:var(--crimson);color:var(--crimson)}
+.opt:disabled{cursor:default}
+.explain{margin-top:10px;padding:11px 14px;background:#fff7e6;border-left:4px solid var(--gold);border-radius:6px;
+  font-size:.9rem;display:none}
+.explain.show{display:block}
+.scorebar{position:sticky;bottom:0;z-index:20;background:var(--ink);color:var(--paper);
+  display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:12px 12px 0 0;
+  margin-top:20px;font-family:"Courier New";box-shadow:0 -4px 16px var(--shadow)}
+#scoreNum{color:var(--gold);font-weight:bold;font-size:1.2rem}
+
+/* ---------- PROCESS DIAGRAMS ---------- */
+.diagram{background:#fbf7ec;border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px;
+  margin:18px 0;box-shadow:0 5px 18px var(--shadow)}
+.diagram svg{display:block;width:100%;height:auto;max-height:280px}
+.dcap{font-size:.86rem;color:var(--flask-d);text-align:center;margin-top:8px;font-style:italic;font-family:"Georgia",serif}
+/* diagram animations (respect reduced motion below) */
+.gasdot{animation:gasmove 2.2s linear infinite}
+.gasdot.d2{animation-delay:.7s}.gasdot.d3{animation-delay:1.4s}
+@keyframes gasmove{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(105px);opacity:0}}
+.bub{animation:bubup 2.4s ease-in infinite}
+.bub.b2{animation-delay:.8s}.bub.b3{animation-delay:1.5s}
+@keyframes bubup{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-26px);opacity:0}}
+.ferm{animation:bubup 2.8s ease-in infinite}
+.ferm.f2{animation-delay:.5s}.ferm.f3{animation-delay:1s}.ferm.f4{animation-delay:1.6s}.ferm.f5{animation-delay:2.1s}
+.flowline{stroke-dasharray:8 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.flicker{animation:flick .5s ease-in-out infinite alternate;transform-origin:center bottom}
+@keyframes flick{from{transform:scaleY(.85) scaleX(1)}to{transform:scaleY(1.1) scaleX(.92)}}
+.drip{animation:drip 1.8s ease-in infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .gasdot,.bub,.ferm,.flowline,.flicker,.drip{animation:none}
+}
+
+/* scroll reveal for diagrams */
+.diagram{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.diagram.revealed{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.diagram{opacity:1;transform:none;transition:none}}
+
+/* ---------- GAME 6: REACTION PLAYER ---------- */
+.rxn-stage{background:#fbf7ec;border-radius:12px;padding:8px;margin:8px 0}
+.rxn-stage svg{display:block;width:100%;height:auto;max-height:240px}
+.rxn-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.rxn-stepname{font-size:.82rem;color:var(--flask-d);margin-left:4px}
+.rxn-caption{margin-top:12px;padding:11px 14px;background:#fff7e6;border-left:4px solid var(--gold);
+  border-radius:6px;font-size:.92rem;min-height:24px}
+.molecule text{font-family:"Courier New";font-weight:bold}
+
+/* ---------- GAME 7: DISTILLATION SLIDER ---------- */
+.still-wrap{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center;margin-top:10px}
+@media(max-width:680px){.still-wrap{grid-template-columns:1fr}}
+.still-wrap svg{display:block;width:100%;height:auto;max-width:280px;margin:0 auto}
+#tempSlider{width:100%;accent-color:var(--crimson);height:6px;cursor:pointer}
+.temp-read{font-family:"Courier New";font-weight:bold;font-size:1.6rem;color:var(--crimson);text-align:center;margin:6px 0 12px}
+.frac-list{list-style:none;margin:0}
+.frac{padding:9px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:9px;background:#fff;
+  font-size:.84rem;display:flex;align-items:center;gap:9px;transition:.3s}
+.frac .dot{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none;transition:.3s}
+.frac.collected{background:#d9efe5;border-color:var(--flask-d)}
+.frac.collected .dot{background:var(--flask-d);box-shadow:0 0 0 4px rgba(31,138,112,.2)}
+.frac.active{border-color:var(--amber);background:#fff6df}
+.frac.active .dot{background:var(--amber);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.4)}}
+.still-msg{margin-top:12px;font-family:"Courier New";font-size:.82rem;color:var(--flask-d);font-weight:bold;min-height:22px}
+@media(prefers-reduced-motion:reduce){.frac.active .dot{animation:none}}
+
+/* ---------- OXO INTERACTIVE ---------- */
+.oxo-pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.oxo-opt{font-family:"Courier New";cursor:pointer;background:var(--paper2);border:1.5px solid var(--line);
+  color:var(--flask-d);padding:9px 14px;border-radius:9px;font-size:.86rem;transition:.15s}
+.oxo-opt:hover{border-color:var(--flask)}
+.oxo-opt.sel{background:var(--flask);color:#fff;border-color:var(--flask)}
+.oxo-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;justify-content:center;margin:8px 0}
+.oxo-node{flex:1;min-width:120px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 10px;
+  text-align:center;opacity:.7;transition:.4s;transform:translateY(6px)}
+.oxo-node.show{opacity:1;transform:none}
+.oxo-node.ald{border-color:var(--amber)}.oxo-node.alc{border-color:var(--crimson)}
+.oxo-lbl{display:block;font-family:"Courier New";font-size:.74rem;letter-spacing:1px;text-transform:uppercase;color:var(--flask-d);font-weight:bold;margin-bottom:6px}
+.oxo-val{display:block;font-family:"Courier New";font-weight:bold;font-size:1.05rem;color:var(--ink)}
+.oxo-node.ald .oxo-val{color:#9a5800}.oxo-node.alc .oxo-val{color:var(--crimson)}
+.oxo-step{align-self:center;font-family:"Courier New";font-size:.82rem;color:#1a3576;font-weight:bold;text-align:center;
+  padding:0 4px;opacity:.65;transition:.4s}
+.oxo-step.show{opacity:1}
+.oxo-step small{color:var(--ink);font-weight:bold}
+.oxo-step::before{content:"→ ";color:var(--amber);font-weight:bold}
+@media(max-width:680px){.oxo-step::before{content:"↓ "}.oxo-flow{flex-direction:column}}
+.oxo-carbon{text-align:center;font-family:"Courier New";font-size:.95rem;margin-top:12px;min-height:24px;font-weight:bold;color:var(--ink)}
+
+/* ---------- INFO NOTE ---------- */
+.infonote{background:#eef4fb;border:1px solid #bcd3ef;border-left:4px solid var(--cobalt);
+  border-radius:10px;padding:14px 18px;margin:14px 0}
+.infonote-head{font-family:"Georgia",serif;font-weight:bold;color:#1a3576;margin-bottom:6px;font-size:1.02rem}
+.infonote .term{color:#1a3576}
+
+/* ---------- ALCOHOL TYPE ICONS ---------- */
+.alc-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:680px){.alc-icons{grid-template-columns:repeat(2,1fr)}}
+.alc-icon{background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;
+  box-shadow:0 4px 12px var(--shadow);transition:.2s}
+.alc-icon:hover{transform:translateY(-3px);box-shadow:0 8px 18px var(--shadow)}
+.alc-icon svg{width:84px;height:84px;display:block;margin:0 auto 4px}
+.alc-name{display:block;font-family:"Georgia",serif;font-weight:bold;color:var(--flask-d);font-size:.9rem}
+.alc-tag{display:block;font-family:"Courier New";font-size:.68rem;color:var(--ink);opacity:.75;margin-top:2px}
+
+footer{text-align:center;padding:40px 20px 60px;color:var(--flask-d);font-family:"Courier New";font-size:.8rem}
+.confetti{position:fixed;width:10px;height:10px;z-index:999;pointer-events:none}
+</style>
+</head>
+<body>
+
+<div class="progress-rail"><div id="progressBar"></div></div>
+
+<header class="hero">
+  <div id="bubbles"></div>
+  <div class="eyebrow">Comprehensive Chemistry · Unit 11 · Alcohols, Phenols &amp; Ethers</div>
+  <h1>Commercially Important Alcohols</h1>
+  <p class="sub">Methanol &amp; Ethanol — preparation, properties, uses, and the traps JEE loves to set.
+  Read, play, and test yourself with 8 interactive challenges and a 20-question final exam.</p>
+  <div class="badge">⚗️ JEE MAIN + ADVANCED EDITION</div>
+</header>
+
+<nav class="toc" aria-label="Section navigation">
+  <ul>
+    <li><a href="#intro">Overview</a></li>
+    <li><a href="#methanol">Methanol</a></li>
+    <li><a href="#ethanol">Ethanol</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#oxo">OXO Process</a></li>
+    <li><a href="#dragdrop">Sort Uses</a></li>
+    <li><a href="#match">Match Reagents</a></li>
+    <li><a href="#flash">Flashcards</a></li>
+    <li><a href="#crossword">Crossword</a></li>
+    <li><a href="#sequence">Build the Path</a></li>
+    <li><a href="#alctypes">Alcohol Types</a></li>
+    <li><a href="#playrxn">Play Reaction</a></li>
+    <li><a href="#distill">Distill</a></li>
+    <li><a href="#exam">Final Exam</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="intro">
+  <div class="sec-head"><span class="sec-num">i</span><h2>Why these two alcohols matter</h2></div>
+  <div class="card">
+    <p class="lead">Two simple alcohols dominate industry: <span class="term">methanol</span> (CH<sub>3</sub>OH,
+    the simplest) and <span class="term">ethanol</span> (C<sub>2</sub>H<sub>5</sub>OH, the one in beverages).
+    For JEE you must know <mark>how each is made, its physical data, its uses, and why methanol is deadly while
+    ethanol is merely intoxicating.</mark></p>
+    <div class="mol-stage" id="molStage"></div>
+    <p style="text-align:center;font-size:.82rem;color:var(--flask-d)">Hover an atom to see its label · molecules rotate gently</p>
+  </div>
+</section>
+
+<!-- ============ METHANOL ============ -->
+<section id="methanol">
+  <div class="sec-head"><span class="sec-num">1</span><h2>Methanol — “Wood Spirit”</h2></div>
+  <div class="card">
+    <p>A colourless liquid, <span class="term">b.p. 337 K</span>, and <span class="poison">highly poisonous</span>.
+    It is called <mark>wood-spirit</mark> because it was once obtained by the <em>destructive distillation of wood</em>.</p>
+
+    <h3>Industrial preparation — catalytic hydrogenation of CO</h3>
+    <p>Water gas (an equimolar CO + H<sub>2</sub> mixture) is blended with extra H<sub>2</sub>, compressed to
+    <span class="term">200 atm</span>, and passed over a catalyst at <span class="term">573 K</span>.</p>
+    <div class="rxn">
+      CO + 2H<sub>2</sub>
+      <span class="arrow">⟶</span>
+      <span class="cond">[ 573 K, 200 atm · catalyst: CuO–ZnO–Cr<sub>2</sub>O<sub>3</sub> ]</span>
+      &nbsp; CH<sub>3</sub>OH
+    </div>
+    <p class="pill">Catalyst = oxides of copper, zinc &amp; chromium</p>
+    <p class="pill">Feedstock = water gas (CO + H<sub>2</sub>)</p>
+<div class="diagram">
+  <svg viewBox="0 0 460 240" role="img" aria-label="Methanol synthesis reactor: water gas compressed and passed over catalyst">
+    <defs>
+      <linearGradient id="reactorBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a6e5e"/><stop offset="1" stop-color="#0f5f4c"/>
+      </linearGradient>
+      <linearGradient id="gasFlow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#7fc8b4" stop-opacity="0"/><stop offset=".5" stop-color="#7fc8b4"/><stop offset="1" stop-color="#7fc8b4" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- feed pipe -->
+    <rect x="0" y="70" width="120" height="14" rx="7" fill="#3c4a48"/>
+    <text x="6" y="62" font-size="12" fill="#0f5f4c" font-family="Courier New" font-weight="bold">CO + 2H&#8322;</text>
+    <text x="6" y="104" font-size="8.5" fill="#2b50aa" font-family="Courier New">(water gas · 200 atm)</text>
+    <!-- moving gas dots in feed -->
+    <circle class="gasdot" cx="10" cy="77" r="3" fill="#cfe9df"/>
+    <circle class="gasdot d2" cx="40" cy="77" r="3" fill="#cfe9df"/>
+    <circle class="gasdot d3" cx="70" cy="77" r="3" fill="#cfe9df"/>
+    <!-- compressor -->
+    <circle cx="135" cy="77" r="20" fill="#3c4a48"/>
+    <path class="spin" d="M135 62 L139 77 L135 92 L131 77 Z M120 77 L135 73 L150 77 L135 81 Z" fill="#caa24a" style="transform-origin:135px 77px"/>
+    <text x="135" y="115" font-size="9" fill="#3c4a48" text-anchor="middle" font-family="Courier New">compressor</text>
+    <!-- reactor vessel -->
+    <rect x="175" y="35" width="150" height="150" rx="16" fill="url(#reactorBody)" stroke="#0a3f33" stroke-width="3"/>
+    <text x="250" y="28" font-size="10" fill="#0f5f4c" text-anchor="middle" font-family="Courier New" font-weight="bold">573 K</text>
+    <!-- catalyst bed -->
+    <rect x="190" y="95" width="120" height="40" rx="6" fill="#caa24a" opacity=".85"/>
+    <text x="250" y="120" font-size="11" fill="#3a1d00" text-anchor="middle" font-family="Courier New" font-weight="bold">CuO·ZnO·Cr&#8322;O&#8323;</text>
+    <text x="250" y="150" font-size="8" fill="#cfe9df" text-anchor="middle" font-family="Courier New">catalyst bed</text>
+    <!-- catalyst pellets bubbling -->
+    <circle class="bub" cx="205" cy="80" r="3" fill="#9fd8c6"/>
+    <circle class="bub b2" cx="250" cy="78" r="3" fill="#9fd8c6"/>
+    <circle class="bub b3" cx="295" cy="82" r="3" fill="#9fd8c6"/>
+    <!-- product pipe -->
+    <rect x="325" y="70" width="125" height="14" rx="7" fill="#3c4a48"/>
+    <path class="flowline" d="M325 77 H448" stroke="url(#gasFlow)" stroke-width="6" fill="none"/>
+    <text x="395" y="62" font-size="13" fill="#9b2226" font-family="Courier New" font-weight="bold">CH&#8323;OH</text>
+    <text x="372" y="104" font-size="9" fill="#0f5f4c" font-family="Courier New">methanol out</text>
+  </svg>
+  <p class="dcap">Methanol plant: compressed water gas (CO + 2H&#8322;) flows over a hot CuO&ndash;ZnO&ndash;Cr&#8322;O&#8323; bed at 573 K and 200 atm, leaving as methanol.</p>
+</div>
+
+
+    <h3>Why methanol is so toxic <span class="poison">☠</span></h3>
+    <p>In the body methanol is oxidised to <span class="term">methanoic acid (formic acid)</span>, which is
+    poisonous even in small amounts and can cause <span class="poison">blindness or death</span>.</p>
+    <div class="rxn">CH<sub>3</sub>OH <span class="arrow">⟶</span><span class="cond">[oxidation in body]</span> HCHO
+      <span class="arrow">⟶</span> HCOOH <span style="color:var(--crimson)">(toxic → optic nerve damage)</span></div>
+<div class="diagram">
+  <svg viewBox="0 0 460 150" role="img" aria-label="Methanol oxidised in body to formaldehyde then formic acid">
+    <defs><marker id="ah" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#9b2226"/></marker></defs>
+    <g font-family="Courier New" text-anchor="middle">
+      <rect x="20" y="55" width="100" height="44" rx="10" fill="#1f8a70"/>
+      <text x="70" y="74" font-size="13" fill="#fff" font-weight="bold">CH&#8323;OH</text>
+      <text x="70" y="90" font-size="9" fill="#cfe9df">methanol</text>
+
+      <line x1="125" y1="77" x2="170" y2="77" stroke="#9b2226" stroke-width="2.5" marker-end="url(#ah)"/>
+      <text x="148" y="68" font-size="8" fill="#9b2226">[O]</text>
+
+      <rect x="175" y="55" width="100" height="44" rx="10" fill="#d98324"/>
+      <text x="225" y="74" font-size="13" fill="#3a1d00" font-weight="bold">HCHO</text>
+      <text x="225" y="90" font-size="9" fill="#3a1d00">formaldehyde</text>
+
+      <line x1="280" y1="77" x2="325" y2="77" stroke="#9b2226" stroke-width="2.5" marker-end="url(#ah)"/>
+      <text x="303" y="68" font-size="8" fill="#9b2226">[O]</text>
+
+      <rect x="330" y="55" width="115" height="44" rx="10" fill="#9b2226"/>
+      <text x="387" y="74" font-size="13" fill="#fff" font-weight="bold">HCOOH</text>
+      <text x="387" y="90" font-size="9" fill="#f3c9c9">formic acid &#9760;</text>
+    </g>
+    <text x="230" y="128" font-size="10" fill="#9b2226" text-anchor="middle" font-family="Georgia" font-style="italic">Formic acid attacks the optic nerve &rarr; blindness or death</text>
+  </svg>
+  <p class="dcap">Why methanol is deadly: the body oxidises it stepwise to highly toxic formic acid.</p>
+</div>
+
+
+    <h3>Uses of methanol</h3>
+    <ol class="clean">
+      <li>Manufacture of <b>formaldehyde</b> and dimethyl terephthalate.</li>
+      <li>As <b>aviation fuel</b>.</li>
+      <li><b>Denaturant</b> for ethyl alcohol (→ methylated spirit).</li>
+      <li><b>Dehydrator</b> for natural gas.</li>
+      <li>As <b>automobile antifreeze</b>.</li>
+      <li><b>Solvent</b> for nitrocellulose, resins, dyes, plastics, paints &amp; varnishes.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ETHANOL ============ -->
+<section id="ethanol">
+  <div class="sec-head"><span class="sec-num">2</span><h2>Ethanol — “Grain Alcohol”</h2></div>
+  <div class="card">
+    <p>A colourless liquid, <span class="term">b.p. 351.3 K</span>. Prepared on large scale by
+    <mark>hydration of ethene</mark> and by <mark>fermentation of carbohydrates</mark>. Because it is made from
+    starchy grains it is also called <span class="term">grain alcohol</span>.</p>
+
+    <h3>Route A — Acid-catalysed hydration of ethene</h3>
+    <div class="rxn">
+      CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O
+      <span class="overarrow"><span class="top">dilute H<sub>2</sub>SO<sub>4</sub></span><span class="bar">⟶</span></span>
+      CH<sub>3</sub>CH<sub>2</sub>OH
+    </div>
+    <p style="font-size:.88rem"><b>Why &ldquo;catalyst&rdquo;?</b> The dilute H<sub>2</sub>SO<sub>4</sub> is written
+    <i>above</i> the arrow because it is <mark>not consumed</mark> — it speeds up the addition of water across the
+    double bond and is regenerated at the end.</p>
+
+    <h3>Route B — Fermentation of carbohydrates</h3>
+    <p><b>From starch</b> (grains): starch → maltose → glucose → ethanol, using enzymes in sequence:</p>
+    <div class="rxn">
+      2(C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O
+      <span class="overarrow"><span class="top">diastase</span><span class="bar">⟶</span></span> nC<sub>12</sub>H<sub>22</sub>O<sub>11</sub> (maltose)
+    </div>
+    <div class="rxn">
+      C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O
+      <span class="overarrow"><span class="top">maltase</span><span class="bar">⟶</span></span> 2C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose)
+    </div>
+    <div class="rxn">
+      C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>
+      <span class="overarrow"><span class="top">zymase</span><span class="bar">⟶</span></span> 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>
+    </div>
+
+    <p style="margin-top:14px"><b>From sucrose</b> (cane sugar / molasses): sucrose is first split by
+    <span class="term">invertase</span> into glucose and fructose, which <span class="term">zymase</span> then
+    ferments to ethanol:</p>
+    <div class="rxn">
+      C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O
+      <span class="overarrow"><span class="top">invertase</span><span class="bar">⟶</span></span>
+      C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructose)
+    </div>
+    <div class="rxn">
+      C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose / fructose)
+      <span class="overarrow"><span class="top">zymase</span><span class="bar">⟶</span></span> 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>
+    </div>
+    <p class="pill">sucrose ← cane sugar &amp; molasses</p>
+    <p class="pill">invertase splits sucrose; zymase makes ethanol</p>
+<div class="diagram">
+  <svg viewBox="0 0 470 210" role="img" aria-label="Sucrose fermentation: sucrose to glucose and fructose to ethanol">
+    <defs><marker id="asuc" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#1f8a70"/></marker></defs>
+    <g font-family="Courier New" text-anchor="middle">
+      <!-- sucrose chip -->
+      <rect x="14" y="22" width="100" height="42" rx="9" fill="#caa24a"/>
+      <text x="64" y="42" font-size="11" fill="#3a1d00" font-weight="bold">Sucrose</text>
+      <text x="64" y="56" font-size="7.5" fill="#3a1d00">cane sugar</text>
+      <!-- invertase arrow -->
+      <line x1="116" y1="43" x2="180" y2="43" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#asuc)"/>
+      <text x="148" y="34" font-size="9" fill="#0f5f4c" font-weight="bold">invertase</text>
+      <!-- glucose + fructose -->
+      <rect x="184" y="14" width="96" height="30" rx="8" fill="#9c7d2f"/>
+      <text x="232" y="33" font-size="10" fill="#fff" font-weight="bold">Glucose</text>
+      <rect x="184" y="50" width="96" height="30" rx="8" fill="#b5923c"/>
+      <text x="232" y="69" font-size="10" fill="#fff" font-weight="bold">Fructose</text>
+      <!-- zymase arrows down into vat -->
+      <line x1="232" y1="82" x2="232" y2="100" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#asuc)"/>
+      <text x="232" y="95" font-size="9" fill="#0f5f4c" font-weight="bold" text-anchor="start" transform="translate(8,0)">zymase</text>
+    </g>
+    <!-- fermenter vat -->
+    <path d="M120 104 H360 L345 196 Q343 201 338 201 H142 Q137 201 135 196 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+    <path d="M128 122 H352 L340 193 H140 Z" fill="#1f8a70" opacity=".55"/>
+    <circle class="ferm" cx="175" cy="176" r="4" fill="#cfe9df"/>
+    <circle class="ferm f2" cx="215" cy="181" r="5" fill="#cfe9df"/>
+    <circle class="ferm f3" cx="255" cy="173" r="3" fill="#cfe9df"/>
+    <circle class="ferm f4" cx="295" cy="183" r="4" fill="#cfe9df"/>
+    <circle class="ferm f5" cx="320" cy="177" r="3" fill="#cfe9df"/>
+    <text x="240" y="150" font-size="12" fill="#fff" text-anchor="middle" font-family="Courier New" font-weight="bold">C₂H₅OH + CO₂↑</text>
+    <text x="240" y="168" font-size="8.5" fill="#cfe9df" text-anchor="middle" font-family="Courier New">fermenter — air kept out</text>
+  </svg>
+  <p class="dcap">Sucrose route: invertase first splits sucrose into glucose and fructose, then zymase ferments both sugars to ethanol (with CO₂ bubbling off).</p>
+</div>
+
+<div class="diagram">
+  <svg viewBox="0 0 470 210" role="img" aria-label="Fermentation: starch to maltose to glucose to ethanol">
+    <defs><marker id="ag" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+      <path d="M0 0 L7 3 L0 6 Z" fill="#1f8a70"/></marker></defs>
+    <g font-family="Courier New" text-anchor="middle">
+      <!-- stage chips -->
+      <rect x="10" y="20" width="90" height="40" rx="9" fill="#caa24a"/><text x="55" y="44" font-size="11" fill="#3a1d00" font-weight="bold">Starch</text>
+      <rect x="190" y="20" width="90" height="40" rx="9" fill="#b5923c"/><text x="235" y="44" font-size="11" fill="#3a1d00" font-weight="bold">Maltose</text>
+      <rect x="370" y="20" width="90" height="40" rx="9" fill="#9c7d2f"/><text x="415" y="44" font-size="11" fill="#fff" font-weight="bold">Glucose</text>
+
+      <line x1="102" y1="40" x2="186" y2="40" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#ag)"/>
+      <text x="144" y="32" font-size="9" fill="#0f5f4c" font-weight="bold">diastase</text>
+      <line x1="282" y1="40" x2="366" y2="40" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#ag)"/>
+      <text x="324" y="32" font-size="9" fill="#0f5f4c" font-weight="bold">maltase</text>
+
+      <!-- glucose down into fermenter -->
+      <line x1="415" y1="62" x2="415" y2="95" stroke="#1f8a70" stroke-width="2.5" marker-end="url(#ag)"/>
+      <text x="415" y="80" font-size="9" fill="#0f5f4c" font-weight="bold" text-anchor="start" transform="translate(6,0)">zymase</text>
+    </g>
+    <!-- fermenter vat -->
+    <path d="M120 100 H360 L345 195 Q343 200 338 200 H142 Q137 200 135 195 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+    <!-- liquid -->
+    <path d="M128 120 H352 L340 192 H140 Z" fill="#1f8a70" opacity=".55"/>
+    <!-- rising CO2 bubbles -->
+    <circle class="ferm" cx="170" cy="175" r="4" fill="#cfe9df"/>
+    <circle class="ferm f2" cx="210" cy="180" r="5" fill="#cfe9df"/>
+    <circle class="ferm f3" cx="250" cy="172" r="3" fill="#cfe9df"/>
+    <circle class="ferm f4" cx="290" cy="182" r="4" fill="#cfe9df"/>
+    <circle class="ferm f5" cx="320" cy="176" r="3" fill="#cfe9df"/>
+    <text x="240" y="150" font-size="12" fill="#fff" text-anchor="middle" font-family="Courier New" font-weight="bold">C&#8322;H&#8325;OH + CO&#8322;&#8593;</text>
+    <text x="240" y="168" font-size="8.5" fill="#cfe9df" text-anchor="middle" font-family="Courier New">fermenter &mdash; air kept out</text>
+  </svg>
+  <p class="dcap">Fermentation pipeline: enzymes break starch down step by step; in the sealed vat zymase turns glucose into ethanol, with CO&#8322; bubbling off and shielding the brew from air.</p>
+</div>
+
+    <p><b>Enzyme sources:</b> <span class="pill">diastase ← germinated barley</span>
+       <span class="pill">maltase &amp; zymase ← yeast</span>. Fermentation is done
+       <b>in the absence of air</b>; the CO<sub>2</sub> released keeps the mixture out of contact with air,
+       otherwise O<sub>2</sub> oxidises ethanol to <b>ethanoic acid</b> (turns it sour).</p>
+
+    <h3>Rectified spirit, azeotrope &amp; absolute alcohol</h3>
+    <ul class="clean">
+      <li><span class="term">Rectified spirit</span> = 95% ethanol + 5% water — the <b>azeotrope</b> that simple
+        fractional distillation cannot separate further.</li>
+      <li><span class="term">Absolute alcohol</span> = 100% ethanol. Obtained by adding <b>benzene</b> to rectified
+        spirit and distilling: water leaves first (ternary azeotrope, b.p. 337.8 K), then benzene–ethanol
+        (341.2 K), and finally pure ethanol distils at 351.3 K.</li>
+    </ul>
+<div class="diagram">
+  <svg viewBox="0 0 380 250" role="img" aria-label="Fractional distillation to rectified spirit">
+    <defs>
+      <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#d98324"/><stop offset="1" stop-color="#f5d77e"/>
+      </linearGradient>
+    </defs>
+    <!-- flask -->
+    <path d="M70 175 a45 45 0 1 0 60 0 L115 120 H85 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+    <path d="M78 178 a37 37 0 1 0 44 0 Z" fill="#d98324" opacity=".5"/>
+    <circle class="bub" cx="90" cy="195" r="3" fill="#f5d77e"/>
+    <circle class="bub b2" cx="105" cy="200" r="3" fill="#f5d77e"/>
+    <text x="100" y="225" font-size="8.5" fill="#0f5f4c" text-anchor="middle" font-family="Courier New">fermented wash</text>
+    <!-- flame -->
+    <path class="flicker" d="M92 232 Q100 215 108 232 Q104 224 100 234 Q96 224 92 232 Z" fill="url(#flame)"/>
+    <!-- neck + column -->
+    <rect x="92" y="70" width="16" height="55" fill="#3c4a48"/>
+    <rect x="84" y="40" width="32" height="40" rx="5" fill="#2a6e5e" stroke="#0f5f4c" stroke-width="2"/>
+    <!-- bubble-cap plates -->
+    <line x1="84" y1="52" x2="116" y2="52" stroke="#9fd8c6" stroke-width="2"/>
+    <line x1="84" y1="62" x2="116" y2="62" stroke="#9fd8c6" stroke-width="2"/>
+    <line x1="84" y1="72" x2="116" y2="72" stroke="#9fd8c6" stroke-width="2"/>
+    <text x="100" y="34" font-size="8" fill="#0f5f4c" text-anchor="middle" font-family="Courier New">column</text>
+    <!-- condenser (angled) -->
+    <rect x="116" y="44" width="150" height="14" rx="6" fill="#3c4a48" transform="rotate(18 116 51)"/>
+    <path class="flowline" d="M120 52 L255 96" stroke="#7fc8b4" stroke-width="4" fill="none"/>
+    <text x="200" y="48" font-size="8" fill="#2b50aa" text-anchor="middle" font-family="Courier New" transform="rotate(18 200 48)">water condenser</text>
+    <!-- receiver -->
+    <path d="M250 110 h60 l-8 70 q-1 6 -7 6 h-30 q-6 0 -7 -6 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+    <path d="M256 150 h48 l-5 30 h-38 Z" fill="#1f8a70" opacity=".6"/>
+    <circle class="drip" cx="280" cy="120" r="3" fill="#7fc8b4"/>
+    <text x="280" y="200" font-size="9" fill="#9b2226" text-anchor="middle" font-family="Courier New" font-weight="bold">Rectified spirit</text>
+    <text x="280" y="213" font-size="8" fill="#0f5f4c" text-anchor="middle" font-family="Courier New">95% ethanol + 5% water</text>
+  </svg>
+  <p class="dcap">Fractional distillation of the wash concentrates ethanol up the column; the distillate collected is rectified spirit &mdash; the 95:5 ethanol&ndash;water azeotrope.</p>
+</div>
+<div class="diagram">
+  <svg viewBox="0 0 460 170" role="img" aria-label="Absolute alcohol: benzene added, three fractions distil in order">
+    <g font-family="Courier New" text-anchor="middle">
+      <rect x="10" y="60" width="110" height="50" rx="10" fill="#2a6e5e"/>
+      <text x="65" y="80" font-size="10" fill="#fff" font-weight="bold">Rectified spirit</text>
+      <text x="65" y="96" font-size="8.5" fill="#cfe9df">+ benzene</text>
+      <line x1="122" y1="85" x2="158" y2="85" stroke="#caa24a" stroke-width="2.5"/>
+      <text x="140" y="77" font-size="8" fill="#caa24a">distil</text>
+      <!-- three fractions stacked -->
+      <rect x="162" y="8" width="290" height="34" rx="8" fill="#9b2226"/>
+      <text x="307" y="25" font-size="9.5" fill="#fff" font-weight="bold">1st: water + ethanol + benzene  &mdash; 337.8 K</text>
+      <text x="307" y="37" font-size="8" fill="#f3c9c9">(removes ALL water first)</text>
+
+      <rect x="162" y="50" width="290" height="34" rx="8" fill="#d98324"/>
+      <text x="307" y="67" font-size="9.5" fill="#3a1d00" font-weight="bold">2nd: benzene + ethanol  &mdash; 341.2 K</text>
+      <text x="307" y="79" font-size="8" fill="#3a1d00">(removes the benzene)</text>
+
+      <rect x="162" y="92" width="290" height="40" rx="8" fill="#1f8a70"/>
+      <text x="307" y="110" font-size="10.5" fill="#fff" font-weight="bold">3rd: pure ETHANOL  &mdash; 351.3 K</text>
+      <text x="307" y="124" font-size="8.5" fill="#cfe9df">= absolute alcohol (100%)</text>
+    </g>
+    <text x="230" y="158" font-size="9.5" fill="#0f5f4c" text-anchor="middle" font-family="Georgia" font-style="italic">Lowest-boiling azeotrope leaves first; pure ethanol distils last.</text>
+  </svg>
+  <p class="dcap">Making absolute alcohol: benzene forms low-boiling azeotropes that carry off water then benzene, so the final fraction at 351.3 K is 100% ethanol.</p>
+</div>
+
+
+    <h3>Special types of alcohol — denatured, methylated, power &amp; rubbing</h3>
+<div class="alc-icons">
+  <div class="alc-icon">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Denatured alcohol bottle with skull">
+      <rect x="38" y="20" width="44" height="14" rx="3" fill="#3c4a48"/>
+      <path d="M34 36 h52 a8 8 0 0 1 8 8 v52 a10 10 0 0 1 -10 10 h-48 a10 10 0 0 1 -10 -10 v-52 a8 8 0 0 1 8 -8 Z" fill="#2a6e5e" stroke="#0a3f33" stroke-width="2"/>
+      <rect x="38" y="58" width="44" height="44" rx="4" fill="#fbf7ec"/>
+      <circle cx="60" cy="74" r="9" fill="#1a2b2f"/>
+      <circle cx="56" cy="72" r="1.8" fill="#fbf7ec"/><circle cx="64" cy="72" r="1.8" fill="#fbf7ec"/>
+      <rect x="55" y="83" width="10" height="4" rx="2" fill="#1a2b2f"/>
+      <text x="60" y="98" font-size="7" fill="#9b2226" text-anchor="middle" font-family="Courier New" font-weight="bold">POISON</text>
+    </svg>
+    <span class="alc-name">Denatured</span>
+    <span class="alc-tag">unfit to drink</span>
+  </div>
+
+  <div class="alc-icon">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Methylated spirit blue bottle">
+      <rect x="44" y="16" width="32" height="12" rx="3" fill="#3c4a48"/>
+      <path d="M40 30 h40 v10 l10 16 v44 a6 6 0 0 1 -6 6 h-48 a6 6 0 0 1 -6 -6 v-44 l10 -16 Z" fill="#2b50aa" stroke="#1a3576" stroke-width="2"/>
+      <rect x="40" y="74" width="48" height="28" rx="3" fill="#dce7f8"/>
+      <text x="64" y="86" font-size="8" fill="#1a3576" text-anchor="middle" font-family="Courier New" font-weight="bold">CH₃OH</text>
+      <text x="64" y="97" font-size="6.5" fill="#1a3576" text-anchor="middle" font-family="Courier New">5–10%</text>
+      <circle cx="64" cy="50" r="9" fill="#fff" opacity=".85"/><text x="64" y="54" font-size="11" fill="#9b2226" text-anchor="middle" font-weight="bold">☠</text>
+    </svg>
+    <span class="alc-name">Methylated spirit</span>
+    <span class="alc-tag">ethanol + methanol</span>
+  </div>
+
+  <div class="alc-icon">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Power alcohol fuel pump">
+      <rect x="34" y="30" width="44" height="74" rx="6" fill="#1f8a70" stroke="#0f5f4c" stroke-width="2"/>
+      <rect x="40" y="38" width="32" height="22" rx="3" fill="#cfe9df"/>
+      <text x="56" y="53" font-size="11" fill="#0f5f4c" text-anchor="middle" font-family="Courier New" font-weight="bold">E20</text>
+      <rect x="42" y="68" width="28" height="6" rx="3" fill="#caa24a"/>
+      <rect x="42" y="78" width="28" height="6" rx="3" fill="#d98324"/>
+      <rect x="42" y="88" width="20" height="6" rx="3" fill="#d98324"/>
+      <path d="M78 44 h10 a4 4 0 0 1 4 4 v26 a8 8 0 0 1 -8 8 h-2" fill="none" stroke="#3c4a48" stroke-width="3"/>
+      <rect x="84" y="30" width="6" height="16" rx="3" fill="#3c4a48"/>
+    </svg>
+    <span class="alc-name">Power alcohol</span>
+    <span class="alc-tag">20% ethanol + petrol</span>
+  </div>
+
+  <div class="alc-icon">
+    <svg viewBox="0 0 120 120" role="img" aria-label="Rubbing alcohol with cotton swab and hand">
+      <path d="M46 26 h28 a6 6 0 0 1 6 6 v60 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 v-60 a6 6 0 0 1 6 -6 Z" fill="#9b2226" stroke="#6e1518" stroke-width="2"/>
+      <rect x="50" y="18" width="20" height="10" rx="2" fill="#3c4a48"/>
+      <rect x="44" y="58" width="32" height="34" rx="3" fill="#fbf7ec"/>
+      <path d="M60 64 v22 M52 72 h16" stroke="#9b2226" stroke-width="3" stroke-linecap="round"/>
+      <text x="60" y="50" font-size="7" fill="#fff" text-anchor="middle" font-family="Courier New" font-weight="bold">70%</text>
+      <text x="60" y="104" font-size="6.5" fill="#9b2226" text-anchor="middle" font-family="Courier New">external</text>
+    </svg>
+    <span class="alc-name">Rubbing alcohol</span>
+    <span class="alc-tag">~70% isopropyl, antiseptic</span>
+  </div>
+</div>
+
+    <ul class="clean">
+      <li><span class="term">Denatured alcohol</span> — ethanol made deliberately <b>unfit to drink</b> by adding poisonous or
+        foul substances. Drinking alcohol is heavily taxed, so industrial ethanol is denatured to avoid the tax and
+        prevent illicit consumption.</li>
+      <li><span class="term">Methylated spirit</span> — the most common denatured alcohol: ethanol + <b>5–10% methanol</b>
+        (often with a little <b>pyridine</b> for a foul smell and <b>copper sulphate</b> for a blue warning colour).
+        The added methanol makes it <span class="poison">toxic</span>.</li>
+      <li><span class="term">Power alcohol</span> — a <b>fuel blend of ~20% ethanol + 80% petrol</b> used in internal-combustion
+        engines. Since ethanol and petrol do not mix, a third co-solvent (<b>benzene, ether, or tetralin</b>) is added
+        to make one homogeneous fuel. It improves the octane rating and reduces petrol consumption.</li>
+      <li><span class="term">Rubbing alcohol</span> — an external antiseptic/disinfectant liquid, typically
+        <b>≈70% isopropyl alcohol (propan-2-ol)</b> or denatured ethanol in water. It is <span class="poison">for
+        external use only</span> (never drunk), used to clean skin, surfaces and instruments, and as a cooling/soothing
+        rub — it evaporates fast, carrying heat away.</li>
+    </ul>
+
+    <div class="diagram">
+  <svg viewBox="0 0 360 150" role="img" aria-label="Power alcohol: 20 percent ethanol plus 80 percent petrol">
+    <rect x="40" y="40" width="280" height="40" rx="20" fill="#3c4a48"/>
+    <rect x="40" y="40" width="56" height="40" rx="20" fill="#1f8a70"/>
+    <rect x="80" y="40" width="240" height="40" fill="#d98324"/>
+    <rect x="40" y="40" width="56" height="40" fill="#1f8a70"/>
+    <rect x="304" y="40" width="16" height="40" rx="8" fill="#d98324"/>
+    <text x="68" y="65" font-size="10" fill="#fff" text-anchor="middle" font-family="Courier New" font-weight="bold">20%</text>
+    <text x="200" y="65" font-size="11" fill="#3a1d00" text-anchor="middle" font-family="Courier New" font-weight="bold">80% petrol</text>
+    <text x="68" y="100" font-size="8.5" fill="#0f5f4c" text-anchor="middle" font-family="Courier New">ethanol</text>
+    <text x="200" y="100" font-size="8.5" fill="#b86c14" text-anchor="middle" font-family="Courier New">gasoline</text>
+    <text x="180" y="28" font-size="11" fill="#0f5f4c" text-anchor="middle" font-family="Georgia" font-weight="bold">Power Alcohol</text>
+    <text x="180" y="125" font-size="8.5" fill="#9b2226" text-anchor="middle" font-family="Courier New">+ benzene/ether/tetralin (co-solvent, since the two don't mix)</text>
+  </svg>
+  <p class="dcap">Power alcohol is a 20% ethanol&ndash;80% petrol fuel; a third solvent is added because ethanol and petrol are otherwise immiscible.</p>
+</div>
+
+    <div class="infonote">
+      <div class="infonote-head">💡 Info · Octane number &amp; anti-knocking</div>
+      <ul class="clean" style="margin-bottom:0">
+        <li><span class="term">Octane number</span> measures a petrol's resistance to <b>knocking</b> (premature, uneven
+          explosion in the engine). It is defined on a scale where <b>iso-octane = 100</b> (knocks very little) and
+          <b>n-heptane = 0</b> (knocks badly). A fuel of "octane number 90" behaves like a mix of 90% iso-octane + 10% n-heptane.</li>
+        <li><span class="term">Why ethanol helps:</span> ethanol has a high octane number, so adding it to petrol
+          <b>raises the octane rating</b> and makes power alcohol a good <b>anti-knock</b> fuel.</li>
+        <li><span class="term">Anti-knocking agent:</span> a substance added to petrol to reduce knocking and raise the
+          octane number. The classic one was <b>tetraethyl lead, TEL — Pb(C₂H₅)₄</b>, but it is now largely banned
+          because it releases <span class="poison">toxic lead</span> into the air. Ethanol (in power alcohol) is a
+          cleaner, lead-free way to achieve the same anti-knock effect.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="background:#fff7e6;border-color:var(--gold);margin-top:6px">
+      <h3 style="margin-top:0">Quick contrast — don't mix these up!</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+        <tr style="background:var(--flask-d);color:#fff"><th style="padding:7px 9px;text-align:left">Type</th><th style="padding:7px 9px;text-align:left">What it is</th><th style="padding:7px 9px;text-align:left">Key point</th></tr>
+        <tr><td style="padding:7px 9px;border:1px solid var(--line)"><b>Denatured</b></td><td style="padding:7px 9px;border:1px solid var(--line)">Ethanol + poison/additives</td><td style="padding:7px 9px;border:1px solid var(--line)">Unfit to drink; avoids tax</td></tr>
+        <tr><td style="padding:7px 9px;border:1px solid var(--line)"><b>Methylated spirit</b></td><td style="padding:7px 9px;border:1px solid var(--line)">Ethanol + 5–10% methanol</td><td style="padding:7px 9px;border:1px solid var(--line)">A specific denatured alcohol; toxic</td></tr>
+        <tr><td style="padding:7px 9px;border:1px solid var(--line)"><b>Power alcohol</b></td><td style="padding:7px 9px;border:1px solid var(--line)">20% ethanol + 80% petrol</td><td style="padding:7px 9px;border:1px solid var(--line)">A motor fuel; needs co-solvent</td></tr>
+        <tr><td style="padding:7px 9px;border:1px solid var(--line)"><b>Rubbing alcohol</b></td><td style="padding:7px 9px;border:1px solid var(--line)">~70% isopropyl alcohol in water</td><td style="padding:7px 9px;border:1px solid var(--line)">External antiseptic; not a drink</td></tr>
+      </table>
+    </div>
+
+    <h3>Uses of ethanol</h3>
+    <ol class="clean">
+      <li>Manufacture of dyes, synthetic drugs &amp; detergents.</li>
+      <li>In explosives, surface coatings &amp; cosmetics.</li>
+      <li>As a <b>beverage</b>.</li>
+      <li>As <b>antifreeze</b>.</li>
+      <li>As a <b>solvent</b> for resins, fats, oils, fatty acids &amp; hydrocarbons.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <div class="sec-head"><span class="sec-num">3</span><h2>Side-by-side: the exam cheat-sheet</h2></div>
+  <div class="card">
+    <div class="compare">
+      <div class="col meoh">
+        <h3>Methanol ☠</h3>
+        <ul>
+          <li>CH<sub>3</sub>OH · b.p. 337 K</li>
+          <li>“Wood spirit” (destructive distillation of wood)</li>
+          <li>Made from CO + 2H<sub>2</sub> (573 K, 200 atm, CuO–ZnO–Cr<sub>2</sub>O<sub>3</sub>)</li>
+          <li>Oxidised in body → formic acid → blindness/death</li>
+          <li>Used: formaldehyde, antifreeze, solvent, aviation fuel</li>
+        </ul>
+      </div>
+      <div class="col etoh">
+        <h3>Ethanol 🍶</h3>
+        <ul>
+          <li>C<sub>2</sub>H<sub>5</sub>OH · b.p. 351.3 K</li>
+          <li>“Grain alcohol” (fermentation of grains)</li>
+          <li>Made by hydration of ethene &amp; fermentation</li>
+          <li>Oxidised in body → acetic acid (metabolised safely)</li>
+          <li>Used: beverages, drugs, antifreeze, solvent, power alcohol</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OXO PROCESS (content + interactive) ============ -->
+<section id="oxo">
+  <div class="sec-head"><span class="sec-num">4</span><h2>The OXO Process (Hydroformylation)</h2></div>
+  <div class="card">
+    <p class="lead">A third industrial route to alcohols — and a favourite JEE topic. In the <span class="term">OXO process</span>
+    (also called <mark>hydroformylation</mark>), an <span class="term">alkene reacts with carbon monoxide and hydrogen</span>
+    over a cobalt catalyst to give an <b>aldehyde</b>, which is then hydrogenated to a <b>primary alcohol</b>.</p>
+
+    <h3>Step 1 — Alkene + CO + H₂ → Aldehyde</h3>
+    <p>At high temperature and pressure, with <span class="term">octacarbonyl dicobalt [Co(CO)₄]₂</span> as catalyst,
+    one H and one CHO group add across the double bond:</p>
+    <div class="rxn">
+      CH<sub>2</sub>=CH<sub>2</sub> + CO + H<sub>2</sub>
+      <span class="overarrow"><span class="top">[Co(CO)<sub>4</sub>]<sub>2</sub> · high T &amp; P</span><span class="bar">⟶</span></span>
+      CH<sub>3</sub>CH<sub>2</sub>CHO
+    </div>
+    <p class="pill">Net addition: one carbon longer than the alkene</p>
+    <p class="pill">"formyl" (–CHO) group added → hydro-<b>formyl</b>-ation</p>
+
+    <h3>Step 2 — Aldehyde + H₂ → Primary alcohol</h3>
+    <p>Catalytic hydrogenation (H<sub>2</sub>/Ni) reduces the aldehyde to the primary alcohol:</p>
+    <div class="rxn">
+      CH<sub>3</sub>CH<sub>2</sub>CHO + H<sub>2</sub>
+      <span class="overarrow"><span class="top">H<sub>2</sub> / Ni</span><span class="bar">⟶</span></span>
+      CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH
+    </div>
+    <p style="margin-top:6px"><b>Note for JEE:</b> the OXO process always gives an <mark>aldehyde first</mark> — the alcohol
+    appears only after the separate hydrogenation step. An alkene with <i>n</i> carbons yields a primary alcohol with
+    <span class="term">(n+1) carbons</span>.</p>
+
+    <!-- animated OXO flow diagram -->
+    <div class="diagram">
+      <svg viewBox="0 0 470 220" role="img" aria-label="OXO process flow: alkene plus CO plus H2 over cobalt catalyst to aldehyde then alcohol">
+        <defs>
+          <linearGradient id="oxoVessel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a6e5e"/><stop offset="1" stop-color="#0f5f4c"/></linearGradient>
+          <marker id="oxoArr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+            <path d="M0 0 L7 3 L0 6 Z" fill="#d98324"/></marker>
+        </defs>
+        <!-- inputs -->
+        <g font-family="Courier New" font-weight="bold">
+          <rect x="6" y="30" width="92" height="26" rx="13" fill="#1f8a70"/><text x="52" y="48" font-size="11" fill="#fff" text-anchor="middle">alkene</text>
+          <rect x="6" y="64" width="92" height="26" rx="13" fill="#3c4a48"/><text x="52" y="82" font-size="11" fill="#fff" text-anchor="middle">CO</text>
+          <rect x="6" y="98" width="92" height="26" rx="13" fill="#2b50aa"/><text x="52" y="116" font-size="11" fill="#fff" text-anchor="middle">H&#8322;</text>
+        </g>
+        <!-- feed lines into reactor 1 -->
+        <path class="flowline" d="M98 43 H150" stroke="#9fd8c6" stroke-width="3" fill="none" marker-end="url(#oxoArr)"/>
+        <path class="flowline" d="M98 77 H150" stroke="#9fd8c6" stroke-width="3" fill="none" marker-end="url(#oxoArr)"/>
+        <path class="flowline" d="M98 111 H150" stroke="#9fd8c6" stroke-width="3" fill="none" marker-end="url(#oxoArr)"/>
+        <!-- reactor 1 -->
+        <rect x="152" y="34" width="120" height="100" rx="14" fill="url(#oxoVessel)" stroke="#0a3f33" stroke-width="3"/>
+        <rect x="166" y="74" width="92" height="26" rx="6" fill="#caa24a"/>
+        <text x="212" y="91" font-size="9" fill="#3a1d00" text-anchor="middle" font-family="Courier New" font-weight="bold">[Co(CO)&#8324;]&#8322;</text>
+        <text x="212" y="28" font-size="8.5" fill="#0f5f4c" text-anchor="middle" font-family="Courier New">high T &amp; P</text>
+        <circle class="bub" cx="185" cy="60" r="3" fill="#9fd8c6"/>
+        <circle class="bub b2" cx="212" cy="58" r="3" fill="#9fd8c6"/>
+        <circle class="bub b3" cx="238" cy="62" r="3" fill="#9fd8c6"/>
+        <!-- to aldehyde -->
+        <path class="flowline" d="M272 84 H312" stroke="#d98324" stroke-width="4" fill="none" marker-end="url(#oxoArr)"/>
+        <rect x="312" y="68" width="60" height="32" rx="9" fill="#d98324"/>
+        <text x="342" y="84" font-size="9.5" fill="#3a1d00" text-anchor="middle" font-family="Courier New" font-weight="bold">R&ndash;CHO</text>
+        <text x="342" y="95" font-size="7.5" fill="#3a1d00" text-anchor="middle" font-family="Courier New">aldehyde</text>
+        <!-- H2/Ni step down -->
+        <path class="flowline" d="M342 100 V140" stroke="#2b50aa" stroke-width="3" fill="none" marker-end="url(#oxoArr)"/>
+        <text x="392" y="124" font-size="9" fill="#2b50aa" text-anchor="middle" font-family="Courier New" font-weight="bold">H&#8322;/Ni</text>
+        <!-- alcohol product -->
+        <rect x="300" y="146" width="86" height="34" rx="10" fill="#9b2226"/>
+        <text x="343" y="163" font-size="10" fill="#fff" text-anchor="middle" font-family="Courier New" font-weight="bold">R&ndash;CH&#8322;OH</text>
+        <text x="343" y="175" font-size="7.5" fill="#f3c9c9" text-anchor="middle" font-family="Courier New">1&deg; alcohol</text>
+      </svg>
+      <p class="dcap">OXO process: alkene + CO + H&#8322; combine over [Co(CO)&#8324;]&#8322; to make an aldehyde, which H&#8322;/Ni then reduces to a primary alcohol (one carbon longer than the starting alkene).</p>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE: pick an alkene, build the product -->
+  <div class="game">
+    <h3><span class="ico">🧫</span>Interactive · Pick an alkene, build the OXO product</h3>
+    <p>Choose a starting alkene and watch the two OXO steps. Notice the product alcohol always has
+    <b>one more carbon</b> than the alkene you picked.</p>
+    <div class="oxo-pick" id="oxoPick"></div>
+    <div class="oxo-flow" id="oxoFlow">
+      <div class="oxo-node" id="oxoStart"><span class="oxo-lbl">Alkene</span><span class="oxo-val" id="oxoAlkene">—</span></div>
+      <div class="oxo-step" id="oxoStep1">+ CO + H₂<br><small>[Co(CO)₄]₂</small></div>
+      <div class="oxo-node ald" id="oxoAldNode"><span class="oxo-lbl">Aldehyde</span><span class="oxo-val" id="oxoAld">—</span></div>
+      <div class="oxo-step" id="oxoStep2">+ H₂<br><small>Ni</small></div>
+      <div class="oxo-node alc" id="oxoAlcNode"><span class="oxo-lbl">1° Alcohol</span><span class="oxo-val" id="oxoAlc">—</span></div>
+    </div>
+    <div class="oxo-carbon" id="oxoCarbon"></div>
+    <div class="feedback" id="oxoFb"></div>
+  </div>
+</section>
+
+
+<!-- ============ GAME 1: DRAG & DROP USES ============ -->
+<section id="dragdrop">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 1 · Sort the Uses</h2></div>
+  <div class="game">
+    <h3><span class="ico">🧪</span>Drag each use into the correct alcohol</h3>
+    <p>Some uses overlap (both are antifreeze &amp; solvents!) — read carefully. Drag the chips into a beaker.</p>
+    <div class="dd-wrap" style="margin-top:14px">
+      <div>
+        <p style="font-family:'Courier New';font-size:.8rem">USE BANK</p>
+        <div class="dd-bank" id="ddBank"></div>
+      </div>
+      <div>
+        <div class="bin meoh" data-bin="meoh"><h4>🍷 Methanol-only</h4></div>
+        <div class="bin etoh" data-bin="etoh" style="margin-top:12px"><h4>🍶 Ethanol-only</h4></div>
+      </div>
+    </div>
+    <button class="btn amber" onclick="checkDD()" style="margin-top:14px">Check answers</button>
+    <button class="btn ghost" onclick="resetDD()">Reset</button>
+    <div class="feedback" id="ddFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 2: MATCH REAGENTS ============ -->
+<section id="match">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 2 · Match the Reagent / Enzyme</h2></div>
+  <div class="game">
+    <h3><span class="ico">🔗</span>Tap a process, then tap its correct reagent/condition</h3>
+    <p>Find all 5 pairs. A wrong pair shakes; a correct pair locks green.</p>
+    <div class="match-grid" id="matchGrid" style="margin-top:14px"></div>
+    <div class="feedback" id="matchFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 3: FLASHCARDS ============ -->
+<section id="flash">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 3 · Rapid-Fire Flashcards</h2></div>
+  <div class="game">
+    <h3><span class="ico">🃏</span>Tap the card to flip · 10 key facts</h3>
+    <div class="deck" style="margin-top:14px">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="face front" id="cardFront"></div>
+        <div class="face back" id="cardBack"></div>
+      </div>
+      <div class="deck-nav">
+        <button class="btn ghost" onclick="prevCard()">← Prev</button>
+        <span class="mono" id="cardCount"></span>
+        <button class="btn" onclick="nextCard()">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 4: CROSSWORD ============ -->
+<section id="crossword">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 4 · Alcohols Crossword</h2></div>
+  <div class="game">
+    <h3><span class="ico">📝</span>Fill the grid using the clues</h3>
+    <div class="cw-layout" style="margin-top:14px">
+      <div class="cw-grid" id="cwGrid"></div>
+      <div class="cw-clues">
+        <div id="cwClues"></div>
+        <button class="btn amber" onclick="checkCW()" style="margin-top:12px">Check crossword</button>
+        <button class="btn ghost" onclick="revealCW()">Reveal</button>
+        <div class="feedback" id="cwFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 5: SEQUENCE ============ -->
+<section id="sequence">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 5 · Build the Fermentation Path</h2></div>
+  <div class="game">
+    <h3><span class="ico">🧬</span>Put the steps in the right order (starch → ethanol)</h3>
+    <p>Use the <b>▲▼ buttons</b> (or drag the ⋮⋮ handle) to arrange the four conversions in the order they actually occur.</p>
+    <ul class="seq-list" id="seqList" style="margin-top:14px"></ul>
+    <button class="btn amber" onclick="checkSeq()">Check order</button>
+    <div class="feedback" id="seqFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 5B: ALCOHOL TYPES ============ -->
+<section id="alctypes">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 5½ · Identify the Alcohol Type</h2></div>
+  <div class="game">
+    <h3><span class="ico">🏷️</span>Read each clue and tap the correct type</h3>
+    <p>Denatured, methylated, power, or rubbing alcohol? Eight clues — get them all right.</p>
+    <div id="atQuiz" style="margin-top:14px"></div>
+    <div class="feedback" id="atFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 6: PLAY THE REACTION ============ -->
+<section id="playrxn">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 6 · Play the Methanol Reaction</h2></div>
+  <div class="game">
+    <h3><span class="ico">⚙️</span>Watch CO + 2H₂ → CH₃OH happen, step by step</h3>
+    <p>Press <b>Play</b> to send the molecules through the reactor. Step through manually to read what happens at each stage.</p>
+    <div class="rxn-stage">
+      <svg id="rxnSvg" viewBox="0 0 480 220" role="img" aria-label="Animated methanol synthesis">
+        <defs>
+          <linearGradient id="vesselG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a6e5e"/><stop offset="1" stop-color="#0f5f4c"/></linearGradient>
+        </defs>
+        <!-- feed + product pipes -->
+        <rect x="0" y="96" width="150" height="16" rx="8" fill="#3c4a48"/>
+        <rect x="330" y="96" width="150" height="16" rx="8" fill="#3c4a48"/>
+        <!-- reactor -->
+        <rect x="150" y="40" width="180" height="140" rx="18" fill="url(#vesselG)" stroke="#0a3f33" stroke-width="3"/>
+        <rect x="168" y="92" width="144" height="34" rx="6" fill="#caa24a" opacity=".9"/>
+        <text x="240" y="114" font-size="11" fill="#3a1d00" text-anchor="middle" font-family="Courier New" font-weight="bold">CuO·ZnO·Cr₂O₃</text>
+        <text id="rxnTemp" x="240" y="32" font-size="11" fill="#0f5f4c" text-anchor="middle" font-family="Courier New" font-weight="bold">573 K · 200 atm</text>
+        <!-- molecule layer (filled by JS) -->
+        <g id="molLayer"></g>
+        <!-- product label -->
+        <text id="rxnProd" x="405" y="86" font-size="14" fill="#9b2226" text-anchor="middle" font-family="Courier New" font-weight="bold" opacity="0">CH₃OH</text>
+      </svg>
+    </div>
+    <div class="rxn-controls">
+      <button class="btn" id="rxnPlay" onclick="playRxn()">▶ Play</button>
+      <button class="btn ghost" onclick="stepRxn(1)">Step →</button>
+      <button class="btn ghost" onclick="resetRxn()">⟲ Reset</button>
+      <span class="rxn-stepname mono" id="rxnStepName">Ready — reactants waiting</span>
+    </div>
+    <div class="rxn-caption" id="rxnCaption">Two H₂ molecules and one CO molecule are about to enter the catalyst chamber.</div>
+  </div>
+</section>
+
+<!-- ============ GAME 7: DISTILLATION SLIDER ============ -->
+<section id="distill">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 7 · Drive the Distillation</h2></div>
+  <div class="game">
+    <h3><span class="ico">🌡️</span>Raise the temperature and catch each fraction</h3>
+    <p>This is the <b>absolute-alcohol</b> distillation (rectified spirit + benzene). Drag the slider: as you cross each
+    boiling point, that azeotrope distils over. Collect all three to finish with pure ethanol.</p>
+    <div class="still-wrap">
+      <svg id="stillSvg" viewBox="0 0 280 240" role="img" aria-label="Distillation apparatus">
+        <!-- flask -->
+        <path d="M70 180 a46 46 0 1 0 60 0 L116 120 H84 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+        <path id="stillLiquid" d="M80 184 a36 36 0 1 0 40 0 Z" fill="#d98324" opacity=".55"/>
+        <!-- thermometer -->
+        <rect x="150" y="40" width="10" height="120" rx="5" fill="#fff" stroke="#3c4a48"/>
+        <rect id="thMerc" x="152" y="150" width="6" height="8" rx="3" fill="#9b2226"/>
+        <circle cx="155" cy="164" r="9" fill="#9b2226"/>
+        <text id="thLabel" x="178" y="60" font-size="13" fill="#9b2226" font-family="Courier New" font-weight="bold">298 K</text>
+        <!-- vapor dots -->
+        <g id="vaporLayer"></g>
+        <!-- condenser arm -->
+        <rect x="120" y="70" width="120" height="12" rx="6" fill="#3c4a48" transform="rotate(20 120 76)"/>
+        <!-- receiver -->
+        <path d="M225 150 h44 l-6 60 q-1 5 -6 5 h-20 q-5 0 -6 -5 Z" fill="#0d2a25" stroke="#0f5f4c" stroke-width="2"/>
+        <path id="recvLiquid" d="M231 210 h32 l0 0 h-32 Z" fill="#1f8a70" opacity=".7"/>
+        <!-- flame -->
+        <path class="flicker" d="M92 232 Q100 214 108 232 Q104 223 100 235 Q96 223 92 232 Z" fill="#d98324"/>
+      </svg>
+      <div class="still-side">
+        <input type="range" id="tempSlider" min="298" max="360" value="298" step="0.5"
+          oninput="updateStill(this.value)" aria-label="Distillation temperature">
+        <div class="temp-read"><span id="tempBig">298</span> K</div>
+        <ul class="frac-list" id="fracList">
+          <li data-bp="337.8" class="frac"><span class="dot"></span>1st fraction — water + ethanol + benzene <b>337.8 K</b></li>
+          <li data-bp="341.2" class="frac"><span class="dot"></span>2nd fraction — benzene + ethanol <b>341.2 K</b></li>
+          <li data-bp="351.3" class="frac"><span class="dot"></span>3rd fraction — pure ethanol <b>351.3 K</b></li>
+        </ul>
+        <div class="still-msg" id="stillMsg">Heat the flask: drag the temperature up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ FINAL EXAM ============ -->
+<section id="exam">
+  <div class="sec-head"><span class="sec-num">✓</span><h2>Final Exam · <span id="examCount">20</span> Questions</h2></div>
+  <div class="card">
+    <p class="lead">Mixed difficulty, JEE-style. Each question explains itself after you answer.
+    Tags show the flavour: <span class="q-tag" style="float:none">RECALL</span>
+    <span class="q-tag" style="float:none">CONCEPT</span>
+    <span class="q-tag" style="float:none">JEE-TRAP</span></p>
+  </div>
+  <div id="quizHolder"></div>
+  <div class="scorebar"><span>SCORE</span><span><span id="scoreNum">0</span> / <span id="scoreTotal">20</span></span></div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  ⚗️ Commercially Important Alcohols · Interactive JEE module · Built from Comprehensive Chemistry Vol. I (XII)<br>
+  Tip: try the games before the exam — recall is stronger when you've struggled a little first.
+</footer>
+
+<script>
+/* ===== progress bar ===== */
+const pbar=document.getElementById('progressBar');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pbar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+
+/* ===== hero bubbles ===== */
+(function(){const c=document.getElementById('bubbles');
+  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bubble';
+    const s=8+Math.random()*46;b.style.width=b.style.height=s+'px';
+    b.style.left=Math.random()*100+'%';b.style.animationDuration=(8+Math.random()*12)+'s';
+    b.style.animationDelay=(-Math.random()*12)+'s';c.appendChild(b);}})();
+
+/* ===== molecule viewer (SVG) ===== */
+function molSVG(title,formula,atoms,bonds){
+  let b=bonds.map(([x1,y1,x2,y2,d])=>d
+    ? `<line x1="${x1-2}" y1="${y1}" x2="${x2-2}" y2="${y2}" stroke="#9fd8c6" stroke-width="2"/>
+       <line x1="${x1+2}" y1="${y1}" x2="${x2+2}" y2="${y2}" stroke="#9fd8c6" stroke-width="2"/>`
+    : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9fd8c6" stroke-width="2"/>`).join('');
+  let a=atoms.map(([x,y,el,col])=>`<g class="atom"><circle cx="${x}" cy="${y}" r="13" fill="${col}"/>
+       <text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-family="Courier New" fill="#06231d" font-weight="bold">${el}</text>
+       <title>${el}</title></g>`).join('');
+  return `<div class="mol-card"><svg class="spin" width="150" height="120" viewBox="0 0 150 120">${b}${a}</svg>
+    <b>${title}</b><br><span class="mono" style="font-size:.8rem">${formula}</span></div>`;
+}
+document.getElementById('molStage').innerHTML=
+  molSVG('Methanol','CH₃OH',
+    [[45,60,'C','#cfe9df'],[95,60,'O','#e07a5f'],[45,25,'H','#fff'],[20,82,'H','#fff'],[70,82,'H','#fff'],[120,60,'H','#fff']],
+    [[45,60,95,60],[45,60,45,25],[45,60,20,82],[45,60,70,82],[95,60,120,60]])
+ +molSVG('Ethanol','C₂H₅OH',
+    [[35,60,'C','#cfe9df'],[75,60,'C','#cfe9df'],[115,60,'O','#e07a5f'],[35,28,'H','#fff'],[35,92,'H','#fff'],[75,28,'H','#fff'],[75,92,'H','#fff'],[135,40,'H','#fff']],
+    [[35,60,75,60],[75,60,115,60],[35,60,35,28],[35,60,35,92],[75,60,75,28],[75,60,75,92],[115,60,135,40]]);
+
+/* ===== GAME 1: drag & drop ===== */
+const ddData=[
+ {t:'Make formaldehyde',bin:'meoh'},{t:'Aviation fuel',bin:'meoh'},
+ {t:'Dehydrator for natural gas',bin:'meoh'},{t:'Denaturant for ethanol',bin:'meoh'},
+ {t:'Solvent for nitrocellulose',bin:'meoh'},
+ {t:'Alcoholic beverage',bin:'etoh'},{t:'Make synthetic drugs',bin:'etoh'},
+ {t:'In explosives & cosmetics',bin:'etoh'},{t:'Power alcohol (with petrol)',bin:'etoh'},
+ {t:'Solvent for fats & oils',bin:'etoh'}
+];
+let dragEl=null;
+function buildDD(){
+  const bank=document.getElementById('ddBank');bank.innerHTML='';
+  document.querySelectorAll('.bin').forEach(b=>b.querySelectorAll('.chip').forEach(c=>c.remove()));
+  ddData.map(d=>d).sort(()=>Math.random()-.5).forEach((d,i)=>{
+    const c=document.createElement('div');c.className='chip';c.draggable=true;c.textContent=d.t;c.dataset.bin=d.bin;
+    c.addEventListener('dragstart',()=>{dragEl=c;c.classList.add('dragging')});
+    c.addEventListener('dragend',()=>{c.classList.remove('dragging')});
+    bank.appendChild(c);
+  });
+}
+document.querySelectorAll('.bin').forEach(bin=>{
+  bin.addEventListener('dragover',e=>{e.preventDefault();bin.classList.add('over')});
+  bin.addEventListener('dragleave',()=>bin.classList.remove('over'));
+  bin.addEventListener('drop',e=>{e.preventDefault();bin.classList.remove('over');if(dragEl)bin.appendChild(dragEl);});
+});
+function checkDD(){
+  let right=0,total=ddData.length;
+  document.querySelectorAll('.bin').forEach(bin=>{
+    bin.querySelectorAll('.chip').forEach(c=>{
+      c.classList.remove('correct','wrong');
+      if(c.dataset.bin===bin.dataset.bin){c.classList.add('correct');right++;}
+      else c.classList.add('wrong');
+    });
+  });
+  const fb=document.getElementById('ddFb');
+  fb.className='feedback '+(right===total?'ok':'no');
+  fb.textContent=right===total?'✓ Perfect! All '+total+' uses sorted correctly.':right+' / '+total+' correct — fix the red chips and try again.';
+}
+function resetDD(){document.getElementById('ddFb').textContent='';buildDD();}
+buildDD();
+
+/* ===== GAME 2: match ===== */
+const pairs=[
+ {l:'CO + 2H₂ → methanol',r:'573 K, 200 atm, CuO–ZnO–Cr₂O₃'},
+ {l:'Starch → maltose',r:'Diastase enzyme'},
+ {l:'Maltose → glucose',r:'Maltase enzyme'},
+ {l:'Glucose → ethanol',r:'Zymase enzyme'},
+ {l:'Ethene → ethanol',r:'H₂O / H₂SO₄ (hydration)'}
+];
+let selLeft=null,matched=0;
+function buildMatch(){
+  const g=document.getElementById('matchGrid');g.innerHTML='';
+  const L=pairs.map((p,i)=>({txt:p.l,id:i,side:'L'}));
+  const R=pairs.map((p,i)=>({txt:p.r,id:i,side:'R'})).sort(()=>Math.random()-.5);
+  // interleave: left column then right column
+  const col=document.createElement('div');
+  [L,R].forEach(arr=>{arr.forEach(o=>{
+    const d=document.createElement('div');d.className='match-item';d.textContent=o.txt;d.dataset.id=o.id;d.dataset.side=o.side;
+    d.onclick=()=>pick(d);g.appendChild(d);
+  });});
+}
+function pick(d){
+  if(d.classList.contains('done'))return;
+  if(d.dataset.side==='L'){
+    document.querySelectorAll('.match-item[data-side=L]').forEach(x=>x.classList.remove('sel'));
+    d.classList.add('sel');selLeft=d;return;
+  }
+  if(!selLeft){return;}
+  if(selLeft.dataset.id===d.dataset.id){
+    selLeft.classList.add('done');d.classList.add('done');selLeft.classList.remove('sel');selLeft=null;matched++;
+    if(matched===pairs.length){const fb=document.getElementById('matchFb');fb.className='feedback ok';fb.textContent='✓ All 5 reagent pairs matched!';}
+  }else{
+    d.classList.add('err');const s=selLeft;setTimeout(()=>{d.classList.remove('err');s.classList.remove('sel');},350);selLeft=null;
+    const fb=document.getElementById('matchFb');fb.className='feedback no';fb.textContent='Not a pair — try again.';
+  }
+}
+buildMatch();
+
+/* ===== GAME 3: flashcards ===== */
+const cards=[
+ ['Boiling point of methanol?','337 K'],
+ ['Boiling point of ethanol?','351.3 K'],
+ ['Why is methanol called wood spirit?','It was once made by destructive distillation of wood.'],
+ ['Catalyst for CO + 2H₂ → CH₃OH','CuO–ZnO–Cr₂O₃ (573 K, 200 atm)'],
+ ['Methanol is oxidised in the body to…','Formic acid (methanoic acid) → blindness/death'],
+ ['Ethanol is oxidised in the body to…','Acetic acid (ethanoic acid) — metabolised safely'],
+ ['What is rectified spirit?','95% ethanol + 5% water (azeotrope)'],
+ ['How is absolute alcohol obtained?','Add benzene to rectified spirit, then distil off water.'],
+ ['What is methylated spirit?','Ethanol denatured with 5–10% methanol'],
+ ['What is power alcohol?','20% ethanol + 80% petrol used in IC engines'],
+ ['What is rubbing alcohol?','≈70% isopropyl alcohol (propan-2-ol) in water — external antiseptic'],
+ ['What is denatured alcohol?','Ethanol made unfit to drink (to avoid the beverage tax)'],
+ ['Which enzyme splits sucrose into glucose + fructose?','Invertase'],
+ ['Sucrose → ethanol uses which two enzymes, in order?','Invertase (sucrose→glucose+fructose), then zymase (→ethanol)']
+];
+let ci=0,flipped=false;
+function renderCard(){
+  document.getElementById('cardFront').textContent=cards[ci][0];
+  document.getElementById('cardBack').textContent=cards[ci][1];
+  document.getElementById('cardCount').textContent=(ci+1)+' / '+cards.length;
+  flipped=false;document.getElementById('flashcard').classList.remove('flip');
+}
+function flipCard(){flipped=!flipped;document.getElementById('flashcard').classList.toggle('flip',flipped);}
+function nextCard(){ci=(ci+1)%cards.length;renderCard();}
+function prevCard(){ci=(ci-1+cards.length)%cards.length;renderCard();}
+renderCard();
+
+/* ===== GAME 4: crossword ===== */
+/* answers chosen to interlock on a shared grid */
+const cw={
+  cols:8,rows:9,
+  words:[
+    {num:1,dir:'across',row:3,col:0,ans:'METHANOL',clue:'Simplest alcohol, also called wood spirit'},
+    {num:2,dir:'down',row:2,col:2,ans:'ETHANOL',clue:'Grain alcohol; b.p. 351.3 K'},
+    {num:3,dir:'down',row:0,col:4,ans:'ZYMASE',clue:'Yeast enzyme converting glucose to ethanol'},
+    {num:4,dir:'down',row:3,col:1,ans:'ETHENE',clue:'Hydrated with H₂SO₄ to give ethanol'},
+    {num:5,dir:'down',row:1,col:5,ans:'BENZENE',clue:'Added to rectified spirit to make absolute alcohol'}
+  ]
+};
+function buildCW(){
+  const grid=document.getElementById('cwGrid');
+  grid.style.gridTemplateColumns=`repeat(${cw.cols},34px)`;
+  const cells={};const nums={};
+  cw.words.forEach(w=>{
+    for(let i=0;i<w.ans.length;i++){
+      const r=w.dir==='across'?w.row:w.row+i;
+      const c=w.dir==='across'?w.col+i:w.col;
+      cells[r+'_'+c]=w.ans[i];
+      if(i===0&&!nums[r+'_'+c])nums[r+'_'+c]=w.num;
+    }
+  });
+  grid.innerHTML='';
+  for(let r=0;r<cw.rows;r++)for(let c=0;c<cw.cols;c++){
+    const cell=document.createElement('div');cell.className='cw-cell';
+    const key=r+'_'+c;
+    if(cells[key]){
+      const inp=document.createElement('input');inp.maxLength=1;inp.dataset.ans=cells[key];inp.dataset.key=key;
+      cell.appendChild(inp);
+      if(nums[key]){const n=document.createElement('span');n.className='cw-num';n.textContent=nums[key];cell.appendChild(n);}
+    }else cell.classList.add('block');
+    grid.appendChild(cell);
+  }
+  const cl=document.getElementById('cwClues');
+  const ac=cw.words.filter(w=>w.dir==='across').map(w=>`<li><b>${w.num}.</b> ${w.clue} <span class="mono">(${w.ans.length})</span></li>`).join('');
+  const dn=cw.words.filter(w=>w.dir==='down').map(w=>`<li><b>${w.num}.</b> ${w.clue} <span class="mono">(${w.ans.length})</span></li>`).join('');
+  cl.innerHTML=`<h4>Across</h4><ol>${ac}</ol><h4>Down</h4><ol>${dn}</ol>`;
+}
+function checkCW(){
+  let all=true,filled=0;
+  document.querySelectorAll('.cw-cell input').forEach(i=>{
+    if(i.value)filled++;
+    const ok=i.value.toUpperCase()===i.dataset.ans;
+    i.parentElement.classList.toggle('correct',ok);
+    if(!ok)all=false;
+  });
+  const fb=document.getElementById('cwFb');
+  if(filled===0){fb.className='feedback no';fb.textContent='Type some answers first!';return;}
+  fb.className='feedback '+(all?'ok':'no');
+  fb.textContent=all?'✓ Crossword solved — every letter correct!':'Some letters are off. Green cells are correct.';
+}
+function revealCW(){document.querySelectorAll('.cw-cell input').forEach(i=>{i.value=i.dataset.ans;i.parentElement.classList.add('correct');});
+  const fb=document.getElementById('cwFb');fb.className='feedback';fb.textContent='Answers revealed.';}
+buildCW();
+
+/* ===== GAME 5: sequence ===== */
+const seqCorrect=[
+ 'Starch → Maltose  (diastase)',
+ 'Maltose → Glucose  (maltase)',
+ 'Glucose → Ethanol + CO₂  (zymase)',
+ 'Distil → Rectified spirit (95%)'
+];
+let seqOrder=[];
+function shuffleSeq(){
+  // shuffle but ensure it is NOT already in the correct order
+  do{ seqOrder=seqCorrect.map(s=>s).sort(()=>Math.random()-.5); }
+  while(seqOrder.every((v,i)=>v===seqCorrect[i]));
+}
+function renderSeq(){
+  const ul=document.getElementById('seqList');ul.innerHTML='';
+  seqOrder.forEach((s,idx)=>{
+    const li=document.createElement('li');li.className='seq-item';li.draggable=true;li.dataset.v=s;
+    li.innerHTML=`<span class="grip" title="drag to reorder">⋮⋮</span>
+      <span class="seq-txt">${s}</span>
+      <span class="seq-btns">
+        <button class="seq-move" aria-label="Move up" onclick="moveSeq(${idx},-1)" ${idx===0?'disabled':''}>▲</button>
+        <button class="seq-move" aria-label="Move down" onclick="moveSeq(${idx},1)" ${idx===seqOrder.length-1?'disabled':''}>▼</button>
+      </span>`;
+    li.addEventListener('dragstart',e=>{li.classList.add('dragging');
+      // setData is REQUIRED for drag to start in Firefox/others
+      if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',s);}});
+    li.addEventListener('dragend',()=>{li.classList.remove('dragging');syncSeqFromDOM();});
+    ul.appendChild(li);
+  });
+  document.getElementById('seqFb').textContent='';
+}
+function moveSeq(i,dir){
+  const j=i+dir;if(j<0||j>=seqOrder.length)return;
+  [seqOrder[i],seqOrder[j]]=[seqOrder[j],seqOrder[i]];
+  renderSeq();
+}
+function syncSeqFromDOM(){
+  seqOrder=[...document.querySelectorAll('#seqList .seq-item')].map(i=>i.dataset.v);
+  renderSeq();
+}
+function buildSeq(){shuffleSeq();renderSeq();}
+document.getElementById('seqList').addEventListener('dragover',e=>{
+  e.preventDefault();const ul=e.currentTarget;const dragging=ul.querySelector('.dragging');if(!dragging)return;
+  if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+  const items=[...ul.querySelectorAll('.seq-item:not(.dragging)')];
+  let after=null,closest=-Infinity;
+  for(const child of items){const box=child.getBoundingClientRect();const off=e.clientY-box.top-box.height/2;
+    if(off<0&&off>closest){closest=off;after=child;}}
+  if(after)ul.insertBefore(dragging,after);else ul.appendChild(dragging);
+});
+document.getElementById('seqList').addEventListener('drop',e=>e.preventDefault());
+function checkSeq(){
+  const got=[...document.querySelectorAll('#seqList .seq-item')].map(i=>i.dataset.v);
+  const ok=got.every((v,i)=>v===seqCorrect[i]);
+  const fb=document.getElementById('seqFb');fb.className='feedback '+(ok?'ok':'no');
+  fb.textContent=ok?'✓ Correct sequence! Starch all the way to rectified spirit.':'Not quite — use ▲▼ (or drag) to fix it. Hint: starch → maltose → glucose → ethanol.';
+}
+buildSeq();
+
+/* ===== OXO interactive ===== */
+const oxoData=[
+  {alkene:'CH₂=CH₂',aname:'ethene (2C)',ald:'CH₃CH₂CHO',aldn:'propanal (3C)',alc:'CH₃CH₂CH₂OH',alcn:'propan-1-ol (3C)',nC:2},
+  {alkene:'CH₃CH=CH₂',aname:'propene (3C)',ald:'CH₃CH₂CH₂CHO',aldn:'butanal (4C)',alc:'CH₃CH₂CH₂CH₂OH',alcn:'butan-1-ol (4C)',nC:3},
+  {alkene:'CH₃CH₂CH=CH₂',aname:'but-1-ene (4C)',ald:'CH₃CH₂CH₂CH₂CHO',aldn:'pentanal (5C)',alc:'CH₃CH₂CH₂CH₂CH₂OH',alcn:'pentan-1-ol (5C)',nC:4}
+];
+function buildOxo(){
+  const pick=document.getElementById('oxoPick');pick.innerHTML='';
+  oxoData.forEach((d,i)=>{
+    const b=document.createElement('button');b.className='oxo-opt';b.textContent=d.aname;
+    b.onclick=()=>runOxo(i,b);pick.appendChild(b);
+  });
+}
+function runOxo(i,btn){
+  document.querySelectorAll('.oxo-opt').forEach(o=>o.classList.remove('sel'));
+  btn.classList.add('sel');
+  const d=oxoData[i];
+  ['oxoStart','oxoAldNode','oxoAlcNode'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  ['oxoStep1','oxoStep2'].forEach(id=>document.getElementById(id).classList.remove('show'));
+  document.getElementById('oxoCarbon').textContent='';
+  document.getElementById('oxoAlkene').textContent=d.alkene;
+  document.getElementById('oxoAld').textContent=d.ald;
+  document.getElementById('oxoAlc').textContent=d.alc;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t=reduce?0:1;
+  document.getElementById('oxoStart').classList.add('show');
+  setTimeout(()=>document.getElementById('oxoStep1').classList.add('show'),420*t);
+  setTimeout(()=>document.getElementById('oxoAldNode').classList.add('show'),800*t);
+  setTimeout(()=>document.getElementById('oxoStep2').classList.add('show'),1200*t);
+  setTimeout(()=>document.getElementById('oxoAlcNode').classList.add('show'),1600*t);
+  setTimeout(()=>{
+    document.getElementById('oxoCarbon').innerHTML=
+      `${d.aname.split(' ')[0]} (${d.nC}C)  →  product alcohol is <span style="color:var(--crimson)">${d.alcn}</span> — that's <b>${d.nC}+1 = ${d.nC+1} carbons</b>.`;
+    const fb=document.getElementById('oxoFb');fb.className='feedback ok';
+    fb.textContent='✓ Remember: aldehyde forms first, then H₂/Ni reduces it to the 1° alcohol.';
+  },1700*t);
+}
+buildOxo();
+
+/* ===== GAME 5B: identify the alcohol type ===== */
+const atTypes=['Denatured','Methylated spirit','Power alcohol','Rubbing alcohol'];
+const atClues=[
+  {clue:'Ethanol made unfit to drink to avoid the heavy beverage tax',ans:'Denatured'},
+  {clue:'Ethanol + 5–10% methanol (sometimes pyridine + blue CuSO₄)',ans:'Methylated spirit'},
+  {clue:'20% ethanol + 80% petrol used as a motor fuel',ans:'Power alcohol'},
+  {clue:'≈70% isopropyl alcohol in water, used as a skin antiseptic',ans:'Rubbing alcohol'},
+  {clue:'Needs benzene/ether/tetralin as a co-solvent to stay mixed',ans:'Power alcohol'},
+  {clue:'A specific denatured alcohol that is toxic if swallowed',ans:'Methylated spirit'},
+  {clue:'For external use only — evaporates fast and cools the skin',ans:'Rubbing alcohol'},
+  {clue:'General term for ethanol with any additive making it undrinkable',ans:'Denatured'}
+];
+let atSolved=0;
+function buildAT(){
+  const box=document.getElementById('atQuiz');box.innerHTML='';atSolved=0;
+  atClues.forEach((c,i)=>{
+    const card=document.createElement('div');card.className='quiz-card';card.style.padding='14px';
+    card.innerHTML=`<div class="q-text" style="font-size:.96rem">${i+1}. ${c.clue}</div><div class="at-opts"></div>`;
+    const opts=card.querySelector('.at-opts');
+    atTypes.forEach(t=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=t;b.style.margin='4px 6px 4px 0';
+      b.style.display='inline-block';b.style.width='auto';
+      b.onclick=()=>{
+        if(b.disabled)return;
+        [...opts.children].forEach(x=>x.disabled=true);
+        if(t===c.ans){b.classList.add('correct');atSolved++;
+          if(atSolved===atClues.length){const fb=document.getElementById('atFb');fb.className='feedback ok';fb.textContent='✓ All 8 identified — you can tell the four types apart!';}
+        }else{b.classList.add('wrong');
+          [...opts.children].forEach(x=>{if(x.textContent===c.ans)x.classList.add('correct');});}
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(card);
+  });
+}
+buildAT();
+
+/* ===== FINAL EXAM (20 Q) ===== */
+const quiz=[
+ {q:'Methanol is commercially prepared by catalytic hydrogenation of:',o:['Carbon dioxide','Carbon monoxide','Methane','Formaldehyde'],a:1,tag:'RECALL',e:'Water gas (CO + H₂) plus extra H₂ over CuO–ZnO–Cr₂O₃ at 573 K, 200 atm gives CH₃OH.'},
+ {q:'The catalyst used in industrial methanol synthesis is:',o:['Ni','CuO–ZnO–Cr₂O₃','[Co(CO)₄]₂','Pt–Rh'],a:1,tag:'RECALL',e:'A mixed oxide of copper, zinc and chromium.'},
+ {q:'Methanol is called “wood spirit” because it was obtained by:',o:['Fermentation of wood sugar','Destructive distillation of wood','Hydration of wood gas','Hydrolysis of cellulose'],a:1,tag:'CONCEPT',e:'Historically made by destructive (dry) distillation of wood.'},
+ {q:'Methanol toxicity is due to its in-vivo oxidation to:',o:['Acetic acid','Formic acid','Acetaldehyde','Oxalic acid'],a:1,tag:'JEE-TRAP',e:'Methanol → formaldehyde → formic acid; formic acid attacks the optic nerve causing blindness.'},
+ {q:'Boiling points: which pair is correct?',o:['Methanol 351 K, Ethanol 337 K','Methanol 337 K, Ethanol 351.3 K','Both 337 K','Both 351 K'],a:1,tag:'RECALL',e:'Methanol 337 K; ethanol 351.3 K — ethanol is heavier so boils higher.'},
+ {q:'Rectified spirit contains:',o:['100% ethanol','95% ethanol + 5% water','5% ethanol + 95% water','Ethanol + benzene'],a:1,tag:'CONCEPT',e:'It is the 95:5 ethanol–water azeotrope obtained by fractional distillation.'},
+ {q:'Absolute alcohol is best obtained from rectified spirit by:',o:['Further fractional distillation','Adding CaO only','Adding benzene then distilling','Adding H₂SO₄'],a:2,tag:'JEE-TRAP',e:'The azeotrope can’t be broken by distillation alone; benzene forms lower-boiling azeotropes that carry off water first.'},
+ {q:'In fermentation, the enzyme that converts glucose to ethanol is:',o:['Diastase','Maltase','Zymase','Invertase'],a:2,tag:'RECALL',e:'Zymase (from yeast): C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂.'},
+ {q:'The enzyme converting starch to maltose is:',o:['Zymase','Diastase','Maltase','Lipase'],a:1,tag:'RECALL',e:'Diastase, obtained from germinated barley.'},
+ {q:'Fermentation is carried out in absence of air mainly to prevent:',o:['Loss of CO₂','Oxidation of ethanol to ethanoic acid','Evaporation of ethanol','Enzyme denaturation'],a:1,tag:'CONCEPT',e:'O₂ would oxidise ethanol to acetic acid (the mixture turns sour). CO₂ blanket keeps air out.'},
+ {q:'Methylated spirit is ethanol denatured chiefly with:',o:['Pyridine','Methanol','Benzene','Copper sulphate'],a:1,tag:'JEE-TRAP',e:'5–10% methanol is the main denaturant; pyridine and CuSO₄ (blue colour) may also be added.'},
+ {q:'Power alcohol is:',o:['Pure ethanol for rockets','20% ethanol + 80% petrol','Methanol + petrol 50:50','Absolute alcohol'],a:1,tag:'RECALL',e:'A petrol–ethanol blend (≈20% ethanol) used in internal-combustion engines.'},
+ {q:'A third solvent (benzene/ether/tetralin) is added to power alcohol because:',o:['It increases octane','Ethanol does not mix with petrol','It prevents knocking','It denatures the ethanol'],a:1,tag:'CONCEPT',e:'Ethanol is immiscible with petrol; a co-solvent makes a single homogeneous fuel.'},
+ {q:'Which sequence of enzymes is correct for starch → ethanol?',o:['zymase → maltase → diastase','diastase → maltase → zymase','maltase → diastase → zymase','invertase → zymase → maltase'],a:1,tag:'JEE-TRAP',e:'Starch –(diastase)→ maltose –(maltase)→ glucose –(zymase)→ ethanol.'},
+ {q:'Ethanol oxidises in the human body to a compound that is:',o:['Highly toxic, causes blindness','Metabolised safely (acetic acid)','Carcinogenic formaldehyde','Insoluble in blood'],a:1,tag:'CONCEPT',e:'Ethanol → ethanoic (acetic) acid, which the body handles in limited amounts.'},
+ {q:'Which is NOT a use of methanol?',o:['Manufacture of formaldehyde','Antifreeze','Alcoholic beverage','Solvent for paints'],a:2,tag:'JEE-TRAP',e:'Methanol is poisonous — never a beverage. That use belongs to ethanol.'},
+ {q:'Industrial alcohol is made unfit for drinking primarily to:',o:['Improve its smell','Avoid the heavy beverage tax / misuse','Increase boiling point','Make it burn cleaner'],a:1,tag:'CONCEPT',e:'Drinking alcohol is heavily taxed; denaturing exempts industrial alcohol and prevents illicit drinking.'},
+ {q:'In the OXO process alkenes react with CO + H₂ (catalyst [Co(CO)₄]₂) to first give:',o:['Alcohols directly','Aldehydes','Carboxylic acids','Ethers'],a:1,tag:'JEE-TRAP',e:'OXO/hydroformylation gives aldehydes; catalytic hydrogenation (H₂/Ni) then yields primary alcohols.'},
+ {q:'In the OXO process, an alkene with n carbon atoms gives a primary alcohol with how many carbons?',o:['n','n − 1','n + 1','2n'],a:2,tag:'CONCEPT',e:'A –CHO group is added across the double bond, so the chain grows by one carbon: product has (n+1) C.'},
+ {q:'Which reagent set is used in the second step of the OXO process (aldehyde → alcohol)?',o:['[Co(CO)₄]₂','H₂ / Ni','CuO–ZnO–Cr₂O₃','H₂SO₄'],a:1,tag:'RECALL',e:'The aldehyde is reduced to the primary alcohol by catalytic hydrogenation, H₂/Ni.'},
+ {q:'Ethene + water → ethanol uses which catalyst?',o:['Ni','H₂SO₄','Zymase','CuO–ZnO'],a:1,tag:'RECALL',e:'Acid-catalysed hydration (Markovnikov) with H₂SO₄.'},
+ {q:'During absolute-alcohol preparation, the FIRST fraction to distil over is:',o:['Pure ethanol (351.3 K)','Benzene–ethanol azeotrope (341.2 K)','Water–ethanol–benzene azeotrope (337.8 K)','Benzene alone'],a:2,tag:'JEE-TRAP',e:'The lowest-boiling ternary azeotrope (337.8 K) leaves first, removing all the water; pure ethanol distils last at 351.3 K.'},
+ {q:'Which enzyme hydrolyses sucrose into glucose and fructose?',o:['Zymase','Invertase','Diastase','Maltase'],a:1,tag:'RECALL',e:'Invertase splits sucrose (C₁₂H₂₂O₁₁) into glucose + fructose; zymase then ferments them to ethanol.'},
+ {q:'In the fermentation of cane sugar, the correct enzyme order is:',o:['zymase → invertase','invertase → zymase','diastase → zymase','maltase → invertase'],a:1,tag:'CONCEPT',e:'Sucrose –(invertase)→ glucose + fructose –(zymase)→ ethanol + CO₂.'},
+ {q:'Rubbing alcohol is chiefly:',o:['Pure ethanol for drinking','≈70% isopropyl alcohol in water (external use)','100% methanol','20% ethanol + 80% petrol'],a:1,tag:'RECALL',e:'Rubbing alcohol is an external antiseptic, usually ~70% isopropyl alcohol (propan-2-ol) — never to be consumed.'},
+ {q:'Which statement about power alcohol is correct?',o:['It is 100% ethanol','It is ethanol + petrol needing a co-solvent','It is denatured with methanol','It is used as an antiseptic'],a:1,tag:'CONCEPT',e:'Power alcohol ≈ 20% ethanol + 80% petrol; benzene/ether/tetralin is added because ethanol and petrol are immiscible.'},
+ {q:'Methylated spirit differs from ordinary denatured alcohol because it specifically contains:',o:['Benzene','Methanol','Isopropyl alcohol','Copper only'],a:1,tag:'JEE-TRAP',e:'Methylated spirit is the denatured alcohol containing 5–10% methanol (plus possibly pyridine and blue CuSO₄).'}
+];
+let score=0,answered=0;
+const holder=document.getElementById('quizHolder');
+document.getElementById('examCount').textContent=quiz.length;document.getElementById('scoreTotal').textContent=quiz.length;
+quiz.forEach((item,qi)=>{
+  const card=document.createElement('div');card.className='quiz-card';
+  card.innerHTML=`<span class="q-tag">${item.tag}</span><div class="q-num">Q${qi+1}</div>
+    <div class="q-text">${item.q}</div><div class="opts"></div>
+    <div class="explain" id="exp${qi}"><b>Why:</b> ${item.e}</div>`;
+  const opts=card.querySelector('.opts');
+  item.o.forEach((txt,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=txt;
+    b.onclick=()=>{
+      if(b.disabled)return;
+      [...opts.children].forEach(x=>x.disabled=true);
+      if(oi===item.a){b.classList.add('correct');score++;document.getElementById('scoreNum').textContent=score;}
+      else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');}
+      document.getElementById('exp'+qi).classList.add('show');
+      answered++;
+      if(answered===quiz.length)celebrate();
+    };
+    opts.appendChild(b);
+  });
+  holder.appendChild(card);
+});
+
+/* ===== confetti on finishing exam ===== */
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const colors=['#1f8a70','#d98324','#caa24a','#9b2226','#2b50aa'];
+  for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.top='-20px';
+    d.style.background=colors[i%colors.length];d.style.transform='rotate('+Math.random()*360+'deg)';
+    d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);
+    const fall=400+Math.random()*500,dur=2000+Math.random()*1500;
+    d.animate([{transform:d.style.transform,top:'-20px',opacity:1},
+      {top:window.innerHeight+'px',opacity:.9,transform:'rotate('+Math.random()*720+'deg)'}],
+      {duration:dur,easing:'cubic-bezier(.3,.6,.5,1)'}).onfinish=()=>d.remove();
+  }
+  const sb=document.querySelector('.scorebar');
+  sb.insertAdjacentHTML('beforeend','');
+}
+/* ===== GAME 6: reaction player ===== */
+const molLayer=document.getElementById('molLayer');
+// molecule factory: returns an SVG <g>
+function mkMol(kind,x,y){
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('class','molecule');g.setAttribute('transform',`translate(${x},${y})`);
+  let inner='';
+  if(kind==='H2'){
+    inner=`<circle cx="-7" cy="0" r="9" fill="#2b50aa"/><circle cx="7" cy="0" r="9" fill="#2b50aa"/>
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="#1a3576" stroke-width="2"/>
+      <text x="-7" y="3" font-size="8" text-anchor="middle" fill="#fff" font-weight="bold">H</text>
+      <text x="7" y="3" font-size="8" text-anchor="middle" fill="#fff" font-weight="bold">H</text>`;
+  }else if(kind==='CO'){
+    inner=`<circle cx="-8" cy="0" r="10" fill="#cfe9df"/><circle cx="9" cy="0" r="11" fill="#e07a5f"/>
+      <line x1="-8" y1="-3" x2="9" y2="-3" stroke="#6fae9a" stroke-width="2"/>
+      <line x1="-8" y1="3" x2="9" y2="3" stroke="#6fae9a" stroke-width="2"/>
+      <text x="-8" y="3" font-size="9" text-anchor="middle" fill="#06231d">C</text>
+      <text x="9" y="3" font-size="9" text-anchor="middle" fill="#06231d">O</text>`;
+  }else if(kind==='CH3OH'){
+    inner=`<circle cx="-14" cy="0" r="10" fill="#cfe9df"/><circle cx="6" cy="0" r="10" fill="#e07a5f"/>
+      <line x1="-14" y1="0" x2="6" y2="0" stroke="#6fae9a" stroke-width="2"/>
+      <line x1="6" y1="0" x2="22" y2="-2" stroke="#6fae9a" stroke-width="2"/>
+      <line x1="-14" y1="0" x2="-14" y2="-15" stroke="#6fae9a" stroke-width="1.5"/>
+      <line x1="-14" y1="0" x2="-26" y2="8" stroke="#6fae9a" stroke-width="1.5"/>
+      <line x1="-14" y1="0" x2="-2" y2="13" stroke="#6fae9a" stroke-width="1.5"/>
+      <circle cx="-14" cy="-15" r="6" fill="#2b50aa"/><circle cx="-26" cy="8" r="6" fill="#2b50aa"/>
+      <circle cx="-2" cy="13" r="6" fill="#2b50aa"/><circle cx="22" cy="-2" r="6" fill="#2b50aa"/>
+      <text x="-14" y="-12.5" font-size="6.5" text-anchor="middle" fill="#fff" font-weight="bold">H</text>
+      <text x="-26" y="10.5" font-size="6.5" text-anchor="middle" fill="#fff" font-weight="bold">H</text>
+      <text x="-2" y="15.5" font-size="6.5" text-anchor="middle" fill="#fff" font-weight="bold">H</text>
+      <text x="22" y="0.5" font-size="6.5" text-anchor="middle" fill="#fff" font-weight="bold">H</text>
+      <text x="-14" y="3" font-size="9" text-anchor="middle" fill="#06231d">C</text>
+      <text x="6" y="3" font-size="9" text-anchor="middle" fill="#06231d">O</text>`;
+  }
+  g.innerHTML=inner;molLayer.appendChild(g);return g;
+}
+const rxnSteps=[
+  {name:'1 · Reactants enter',cap:'Two H₂ molecules and one CO molecule flow into the catalyst chamber.'},
+  {name:'2 · Adsorption',cap:'On the CuO·ZnO·Cr₂O₃ surface the molecules stick (adsorb) and their bonds weaken.'},
+  {name:'3 · Bonds break & rearrange',cap:'The H–H and C≡O bonds loosen; hydrogen atoms add onto the carbon and oxygen.'},
+  {name:'4 · Methanol forms',cap:'One CH₃OH molecule is built (CO + 2H₂ → CH₃OH) and leaves the surface.'},
+  {name:'5 · Product out',cap:'Methanol exits the reactor. The catalyst is unchanged and ready for the next cycle.'}
+];
+let rxnStep=0,rxnMols=[],rxnTimer=null;
+function layoutReactants(){
+  molLayer.innerHTML='';rxnMols=[];
+  rxnMols.push(mkMol('CO',40,104));
+  rxnMols.push(mkMol('H2',75,86));
+  rxnMols.push(mkMol('H2',75,122));
+  document.getElementById('rxnProd').setAttribute('opacity','0');
+}
+function setStep(n){
+  rxnStep=n;
+  document.getElementById('rxnStepName').textContent=rxnSteps[n].name;
+  document.getElementById('rxnCaption').textContent=rxnSteps[n].cap;
+  const prod=document.getElementById('rxnProd');
+  if(n===0){layoutReactants();}
+  else if(n===1){ // move into chamber
+    rxnMols[0].setAttribute('transform','translate(205,104)');
+    rxnMols[1].setAttribute('transform','translate(240,90)');
+    rxnMols[2].setAttribute('transform','translate(240,122)');
+  }else if(n===2){ // cluster on catalyst
+    rxnMols[0].setAttribute('transform','translate(230,108)');
+    rxnMols[1].setAttribute('transform','translate(225,96) scale(.85)');
+    rxnMols[2].setAttribute('transform','translate(252,112) scale(.85)');
+  }else if(n===3){ // collapse to single methanol
+    rxnMols.forEach((m,i)=>m.setAttribute('opacity', i===0?'1':'0'));
+    rxnMols[0].setAttribute('transform','translate(240,108)');
+    rxnMols[0].innerHTML=mkMol('CH3OH',0,0).innerHTML; // swap visual
+    molLayer.lastChild.remove(); // remove the temp mol created by mkMol
+  }else if(n===4){ // exit
+    rxnMols[0].setAttribute('transform','translate(390,104)');
+    prod.setAttribute('opacity','1');
+  }
+  document.querySelectorAll('#rxnPlay').forEach(b=>b.textContent = n>=rxnSteps.length-1?'▶ Replay':'▶ Play');
+}
+function stepRxn(dir){
+  let n=rxnStep+dir;
+  if(n>=rxnSteps.length){resetRxn();return;}
+  if(n<0)n=0;
+  // if jumping from a late step forward fresh, ensure reactants exist
+  if(rxnStep>=3 && dir>0 && n<=1){resetRxn();}
+  setStep(n);
+}
+function playRxn(){
+  if(rxnTimer){clearInterval(rxnTimer);rxnTimer=null;}
+  if(rxnStep>=rxnSteps.length-1)resetRxn();
+  rxnTimer=setInterval(()=>{
+    if(rxnStep>=rxnSteps.length-1){clearInterval(rxnTimer);rxnTimer=null;return;}
+    setStep(rxnStep+1);
+  },1300);
+}
+function resetRxn(){if(rxnTimer){clearInterval(rxnTimer);rxnTimer=null;}setStep(0);}
+layoutReactants();setStep(0);
+
+/* ===== GAME 7: distillation slider ===== */
+const fracs=[...document.querySelectorAll('#fracList .frac')];
+const collected=new Set();
+const vaporLayer=document.getElementById('vaporLayer');
+function updateStill(v){
+  v=parseFloat(v);
+  document.getElementById('tempBig').textContent=Math.round(v);
+  document.getElementById('thLabel').textContent=Math.round(v)+' K';
+  // mercury height: map 298..360 K to y 150..46
+  let y=150-((v-298)/(360-298))*104; if(y<46)y=46;
+  const th=document.getElementById('thMerc');
+  th.setAttribute('y',y);th.setAttribute('height',158-y);
+  // liquid in flask shrinks as fractions leave
+  // determine active / collected fractions
+  let activeFound=false;
+  const msg=document.getElementById('stillMsg');
+  fracs.forEach(f=>{
+    const bp=parseFloat(f.dataset.bp);
+    f.classList.remove('active');
+    if(v>=bp){
+      if(!collected.has(bp)){collected.add(bp);puffVapor();}
+      f.classList.add('collected');
+    }else if(!activeFound && !collected.has(bp)){
+      // the next target
+      if(v>=bp-6){f.classList.add('active');}
+      activeFound=true;
+    }
+  });
+  // receiver fills with collected count
+  const recv=document.getElementById('recvLiquid');
+  const lvl=collected.size; // 0..3
+  const top=210-lvl*18;
+  recv.setAttribute('d',`M231 ${top} h32 l0 ${210-top} h-32 Z`);
+  // flask liquid shrinks
+  const fl=document.getElementById('stillLiquid');
+  fl.setAttribute('opacity',(0.55-lvl*0.13).toFixed(2));
+  // messages
+  if(collected.size===3){msg.textContent='✓ All fractions collected — pure ethanol (absolute alcohol) obtained!';msg.style.color='var(--flask-d)';}
+  else if(v>=351.3){msg.textContent='Pure ethanol distilling at 351.3 K.';msg.style.color='var(--flask-d)';}
+  else if(v>=341.2){msg.textContent='Benzene–ethanol azeotrope coming over (341.2 K).';msg.style.color='var(--amber)';}
+  else if(v>=337.8){msg.textContent='First fraction off — water leaves with benzene & ethanol (337.8 K).';msg.style.color='var(--amber)';}
+  else{msg.textContent='Keep heating… nothing distils until 337.8 K.';msg.style.color='var(--flask-d)';}
+}
+function puffVapor(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<4;i++){
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',120+i*4);c.setAttribute('cy',74);c.setAttribute('r',3+Math.random()*2);
+    c.setAttribute('fill','#7fc8b4');vaporLayer.appendChild(c);
+    c.animate([{transform:'translate(0px,0px)',opacity:.9},{transform:`translate(${70+i*10}px,${30+i*6}px)`,opacity:0}],
+      {duration:1100+Math.random()*400,easing:'ease-out'}).onfinish=()=>c.remove();
+  }
+}
+updateStill(298);
+
+
+(function(){
+  const diags=document.querySelectorAll('.diagram');
+  if(!('IntersectionObserver'in window)){diags.forEach(d=>d.classList.add('revealed'));return;}
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target);}});
+  },{threshold:.15});
+  diags.forEach(d=>io.observe(d));
+})();
+</script>
+</body>
+</html>
