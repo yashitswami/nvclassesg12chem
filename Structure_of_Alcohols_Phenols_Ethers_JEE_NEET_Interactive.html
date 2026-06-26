@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structure of Alcohols, Phenols &amp; Ethers — JEE/NEET Interactive Lab</title>
+<style>
+:root{
+  --ink:#1a2b2f; --paper:#f4efe1; --paper2:#ece4d0;
+  --flask:#1f8a70; --flask-d:#0f5f4c; --amber:#d98324; --crimson:#9b2226;
+  --cobalt:#2b50aa; --line:#c9bda0; --gold:#caa24a; --shadow:rgba(31,43,47,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  background:
+    radial-gradient(circle at 12% 8%, #fbf7ec 0%, transparent 40%),
+    radial-gradient(circle at 88% 92%, #f0e8d4 0%, transparent 45%),
+    var(--paper);
+  color:var(--ink); line-height:1.6; overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.30;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Georgia",serif;letter-spacing:.3px;line-height:1.15}
+.mono{font-family:"Courier New",monospace}
+
+/* progress + nav + hero */
+.progress-rail{position:sticky;top:0;z-index:40;height:6px;background:var(--paper2)}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--gold));transition:width .25s}
+.hero{position:relative;text-align:center;padding:70px 20px 50px;
+  background:linear-gradient(180deg,var(--flask-d),var(--flask));color:#f4efe1;
+  overflow:hidden;border-bottom:4px solid var(--gold)}
+.hero h1{font-size:clamp(1.9rem,5vw,3.3rem);font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero .eyebrow{font-family:"Courier New",monospace;letter-spacing:5px;text-transform:uppercase;
+  font-size:.8rem;opacity:.85;margin-bottom:14px}
+.hero p.sub{max-width:700px;margin:14px auto 0;font-size:1.05rem;opacity:.94}
+.hero .badge{display:inline-block;margin-top:22px;background:var(--amber);color:#3a1d00;
+  font-family:"Courier New",monospace;font-weight:bold;padding:7px 18px;border-radius:30px;letter-spacing:1px;font-size:.82rem}
+.bubble{position:absolute;border-radius:50%;background:rgba(244,239,225,.18);
+  border:1px solid rgba(244,239,225,.3);animation:rise linear infinite;bottom:-60px}
+@keyframes rise{to{transform:translateY(-130vh) rotate(40deg);opacity:0}}
+nav.toc{position:sticky;top:6px;z-index:30;background:rgba(244,239,225,.95);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px var(--shadow)}
+nav.toc ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;max-width:1080px;margin:0 auto;padding:8px 12px;justify-content:center}
+nav.toc a{font-family:"Courier New",monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;
+  color:var(--flask-d);text-decoration:none;padding:6px 10px;border:1px solid transparent;border-radius:6px;transition:.2s}
+nav.toc a:hover,nav.toc a:focus{background:var(--flask);color:#fff;outline:none}
+
+/* sections + cards */
+section{padding:48px 0 12px}
+.card{background:rgba(255,253,247,.78);border:1px solid var(--line);border-radius:14px;
+  padding:26px 28px;margin:18px 0;box-shadow:0 6px 22px var(--shadow)}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.sec-num{font-family:"Courier New",monospace;background:var(--ink);color:var(--paper);
+  width:42px;height:42px;display:grid;place-items:center;border-radius:9px;font-weight:bold;flex:none}
+h2{font-size:1.7rem;color:var(--flask-d)}
+h3{font-size:1.18rem;color:var(--ink);margin:16px 0 6px}
+p{margin:9px 0}.lead{font-size:1.06rem}
+ul.clean,ol.clean{margin:8px 0 8px 22px}
+ul.clean li,ol.clean li{margin:5px 0}
+mark{background:linear-gradient(transparent 55%,#f5d77e 55%);padding:0 2px}
+.term{color:var(--flask-d);font-weight:bold}
+.poison{color:var(--crimson);font-weight:bold}
+.pill{display:inline-block;background:var(--paper2);border:1px solid var(--line);border-radius:20px;
+  padding:3px 12px;font-family:"Courier New",monospace;font-size:.78rem;margin:3px 4px 3px 0}
+sub{font-size:.72em}sup{font-size:.72em}
+
+/* reaction / fact boxes */
+.rxn{background:#fffdf4;border:1px dashed var(--flask);border-radius:10px;padding:14px 16px;margin:12px 0;
+  font-family:"Courier New",monospace;font-size:.92rem;overflow-x:auto;text-align:center}
+.rxn .overarrow{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px;line-height:1.1}
+.rxn .overarrow .top{font-size:.72rem;color:var(--cobalt);white-space:nowrap}
+.rxn .overarrow .bar{font-size:1.25rem;color:var(--amber);font-weight:bold;margin-top:-2px}
+
+/* info note */
+.infonote{background:#eef4fb;border:1px solid #bcd3ef;border-left:4px solid var(--cobalt);
+  border-radius:10px;padding:14px 18px;margin:14px 0}
+.infonote-head{font-family:"Georgia",serif;font-weight:bold;color:#1a3576;margin-bottom:6px;font-size:1.02rem}
+.infonote .term{color:#1a3576}
+
+/* diagrams */
+.diagram{background:#fbf7ec;border:1px solid var(--line);border-radius:14px;padding:16px 16px 10px;
+  margin:18px 0;box-shadow:0 5px 18px var(--shadow);opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s ease}
+.diagram.revealed{opacity:1;transform:none}
+.diagram svg{display:block;width:100%;height:auto;max-height:300px}
+.dcap{font-size:.86rem;color:var(--flask-d);text-align:center;margin-top:8px;font-style:italic}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* comparison table */
+.cmp-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem}
+.cmp-table th,.cmp-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp-table th{background:var(--flask-d);color:#fff;font-family:"Courier New",monospace;font-size:.82rem}
+.cmp-table tr:nth-child(even) td{background:#f6f9fd}
+.cmp-table td:first-child{font-weight:bold;color:var(--flask-d)}
+
+/* compare cards */
+.compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.compare .col{border-radius:12px;padding:16px;color:#fff}
+.col.al{background:linear-gradient(160deg,var(--flask-d),var(--flask))}
+.col.ph{background:linear-gradient(160deg,#6e1518,var(--crimson))}
+.col.et{background:linear-gradient(160deg,#243b73,var(--cobalt))}
+.col h3{color:#fff;margin-top:0;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:6px}
+.col ul{list-style:none}
+.col li{padding:4px 0 4px 20px;position:relative;font-size:.9rem}
+.col li::before{content:"▸";position:absolute;left:0;opacity:.8}
+@media(max-width:760px){.compare{grid-template-columns:1fr}}
+
+/* games */
+.game{background:linear-gradient(180deg,#fffdf6,#f7f0df);border:2px solid var(--flask);
+  border-radius:16px;padding:24px;margin:22px 0;box-shadow:0 8px 26px var(--shadow)}
+.game h3{color:var(--flask-d);font-size:1.32rem;margin-top:0;display:flex;align-items:center;gap:10px}
+.game .ico{font-size:1.35rem}
+.btn{font-family:"Courier New",monospace;font-weight:bold;letter-spacing:.5px;cursor:pointer;
+  background:var(--flask);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-size:.85rem;transition:.18s;margin:4px 4px 0 0}
+.btn:hover{background:var(--flask-d);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--flask-d);border:1.5px solid var(--flask)}
+.btn.amber{background:var(--amber)}.btn.amber:hover{background:#b86c14}
+.feedback{margin-top:12px;font-weight:bold;min-height:24px}
+.ok{color:var(--flask-d)}.no{color:var(--crimson)}
+
+/* drag-drop */
+.dd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:680px){.dd-wrap{grid-template-columns:1fr}}
+.dd-bank{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:60px}
+.chip{background:var(--ink);color:var(--paper);padding:7px 13px;border-radius:8px;cursor:grab;
+  font-size:.84rem;user-select:none;box-shadow:0 3px 8px var(--shadow);transition:.15s}
+.chip:active{cursor:grabbing}.chip.dragging{opacity:.4}
+.bins3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:680px){.bins3{grid-template-columns:1fr}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:12px;min-height:120px;background:rgba(255,255,255,.4);cursor:pointer;transition:.15s}
+.bin.al{border-color:var(--flask)}.bin.ph{border-color:var(--crimson)}.bin.et{border-color:var(--cobalt)}
+.bin h4{font-family:"Georgia";margin-bottom:8px;text-align:center;font-size:.92rem;pointer-events:none}
+.bin.over{background:#fff6df;border-style:solid}
+.dd-wrap.armed .bin{background:#fff6df;box-shadow:0 0 0 3px rgba(31,138,112,.15)}
+.bin .chip{cursor:pointer;margin:4px}
+.chip.sel{outline:3px solid var(--amber);outline-offset:2px;box-shadow:0 0 0 4px rgba(217,131,36,.25)}
+.chip.correct{background:var(--flask-d)}.chip.wrong{background:var(--crimson)}
+
+/* match */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-item{padding:11px 14px;border-radius:9px;border:1.5px solid var(--line);background:#fff;cursor:pointer;
+  font-size:.86rem;transition:.15s;text-align:center}
+.match-item:hover{border-color:var(--flask)}
+.match-item.sel{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.match-item.done{background:var(--flask);color:#fff;border-color:var(--flask);cursor:default;opacity:.65}
+.match-item.err{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* flashcards */
+.deck{perspective:1200px;max-width:460px;margin:0 auto}
+.flashcard{position:relative;height:210px;cursor:pointer;transform-style:preserve-3d;transition:transform .6s}
+.flashcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;
+  padding:20px;text-align:center;box-shadow:0 6px 20px var(--shadow)}
+.face.front{background:linear-gradient(160deg,var(--flask),var(--flask-d));color:#fff;font-size:1.12rem}
+.face.back{background:linear-gradient(160deg,#fff,#f3ead4);color:var(--ink);transform:rotateY(180deg);font-size:1rem}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+
+/* crossword */
+.cw-layout{display:grid;grid-template-columns:auto 1fr;gap:22px}
+@media(max-width:760px){.cw-layout{grid-template-columns:1fr}}
+.cw-grid{display:grid;gap:2px;background:var(--ink);padding:2px;border-radius:6px;width:max-content}
+.cw-cell{width:32px;height:32px;position:relative;background:#fff}
+.cw-cell.block{background:transparent;visibility:hidden}
+.cw-cell input{width:100%;height:100%;border:none;text-align:center;text-transform:uppercase;
+  font-family:"Courier New",monospace;font-weight:bold;font-size:.95rem;background:transparent;color:var(--ink)}
+.cw-cell input:focus{background:#fdeecb;outline:2px solid var(--amber)}
+.cw-cell.correct input{color:var(--flask-d)}
+.cw-num{position:absolute;top:1px;left:2px;font-size:.52rem;font-family:"Courier New";color:var(--crimson)}
+.cw-clues h4{margin:10px 0 4px;color:var(--flask-d)}
+.cw-clues ol{margin-left:20px;font-size:.84rem}.cw-clues li{margin:5px 0}
+
+/* sequence */
+.seq-list{list-style:none}
+.seq-item{background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;margin:7px 0;cursor:grab;
+  display:flex;align-items:center;gap:12px}
+.seq-item .seq-txt{flex:1}
+.seq-item .grip{color:var(--line);font-size:1.2rem}
+.seq-item.dragging{opacity:.4}
+.seq-btns{display:flex;gap:5px;flex:none}
+.seq-move{font-family:"Courier New";cursor:pointer;background:var(--paper2);border:1px solid var(--line);
+  color:var(--flask-d);width:30px;height:30px;border-radius:7px;font-size:.8rem;line-height:1;transition:.15s}
+.seq-move:hover:not(:disabled){background:var(--flask);color:#fff}
+.seq-move:disabled{opacity:.3;cursor:default}
+
+/* angle slider game */
+.angle-wrap{display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center}
+@media(max-width:680px){.angle-wrap{grid-template-columns:1fr}}
+.angle-wrap svg{display:block;width:100%;max-width:280px;margin:0 auto;height:auto}
+#angleSlider{width:100%;accent-color:var(--cobalt);height:6px;cursor:pointer}
+.angle-read{font-family:"Courier New";font-weight:bold;font-size:1.7rem;color:var(--cobalt);text-align:center;margin:8px 0}
+.angle-targets{list-style:none}
+.angle-targets li{padding:8px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:.84rem;transition:.25s}
+.angle-targets li.hit{background:#d9efe5;border-color:var(--flask-d);font-weight:bold}
+.angle-msg{font-family:"Courier New";font-size:.82rem;color:var(--flask-d);font-weight:bold;margin-top:10px;min-height:22px}
+
+/* type-identifier quiz */
+.at-opts .opt{display:inline-block;width:auto;margin:4px 6px 4px 0}
+
+/* exam */
+.quiz-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;box-shadow:0 4px 14px var(--shadow)}
+.q-num{font-family:"Courier New";color:var(--amber);font-weight:bold;font-size:.8rem;letter-spacing:1px}
+.q-text{font-size:1.02rem;font-weight:600;margin:6px 0 12px}
+.q-tag{float:right;font-family:"Courier New";font-size:.64rem;background:var(--paper2);color:var(--flask-d);
+  padding:2px 9px;border-radius:12px;letter-spacing:1px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:9px;padding:11px 14px;margin:7px 0;cursor:pointer;font-size:.93rem;font-family:inherit;transition:.15s}
+.opt:hover{border-color:var(--flask);background:#fffdf4}
+.opt.correct{background:#d9efe5;border-color:var(--flask-d);color:var(--flask-d);font-weight:bold}
+.opt.wrong{background:#f3dada;border-color:var(--crimson);color:var(--crimson)}
+.opt:disabled{cursor:default}
+.explain{margin-top:10px;padding:11px 14px;background:#fff7e6;border-left:4px solid var(--gold);border-radius:6px;font-size:.9rem;display:none}
+.explain.show{display:block}
+.scorebar{position:sticky;bottom:0;z-index:20;background:var(--ink);color:var(--paper);
+  display:flex;justify-content:space-between;align-items:center;padding:12px 20px;border-radius:12px 12px 0 0;
+  margin-top:20px;font-family:"Courier New";box-shadow:0 -4px 16px var(--shadow)}
+#scoreNum{color:var(--gold);font-weight:bold;font-size:1.2rem}
+
+footer{text-align:center;padding:40px 20px 60px;color:var(--flask-d);font-family:"Courier New";font-size:.8rem}
+.confetti{position:fixed;width:10px;height:10px;z-index:999;pointer-events:none}
+
+@media(prefers-reduced-motion:reduce){
+  .bubble{display:none}.spin{animation:none}
+  .diagram{opacity:1;transform:none;transition:none}
+  .lp-bob{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-rail"><div id="progressBar"></div></div>
+
+<header class="hero">
+  <div id="bubbles"></div>
+  <div class="eyebrow">Comprehensive Chemistry · Alcohols, Phenols &amp; Ethers</div>
+  <h1>Structure of Alcohols, Phenols &amp; Ethers</h1>
+  <p class="sub">Hybridisation, bond angles, bond lengths &amp; dipole moments — the small numbers JEE
+  &amp; NEET love to test. Read the structures, play 7 interactive challenges, then sit a 22-question exam.</p>
+  <div class="badge">⚗️ JEE MAINS + NEET EDITION</div>
+</header>
+
+<nav class="toc" aria-label="Section navigation">
+  <ul>
+    <li><a href="#intro">Overview</a></li>
+    <li><a href="#alcohol">Alcohols</a></li>
+    <li><a href="#phenol">Phenols</a></li>
+    <li><a href="#ether">Ethers</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#angle">Angle Lab</a></li>
+    <li><a href="#dragdrop">Sort Facts</a></li>
+    <li><a href="#match">Match</a></li>
+    <li><a href="#flash">Flashcards</a></li>
+    <li><a href="#crossword">Crossword</a></li>
+    <li><a href="#identify">Identify</a></li>
+    <li><a href="#exam">Final Exam</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="intro">
+  <div class="sec-head"><span class="sec-num">i</span><h2>The big picture</h2></div>
+  <div class="card">
+    <p class="lead">Alcohols (<span class="term">R–OH</span>), phenols (<span class="term">–OH on an
+    aromatic ring</span>) and ethers (<span class="term">R–O–R′</span>) all centre on an
+    <b>oxygen atom</b>. The oxygen has <mark>two bond pairs and two lone pairs</mark>, so the bonds around
+    it are never linear — the molecules are <b>bent / angular</b> and therefore <b>polar (μ &gt; 0)</b>.</p>
+    <p>What changes from one family to the next is the <span class="term">hybridisation of the carbon</span>
+    bonded to oxygen, and that controls the <b>bond angle</b>, <b>C–O bond length</b>, and <b>dipole moment</b>.
+    Those three numbers are the whole game for the exam.</p>
+    <div class="mol-stage" id="molStage" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:8px"></div>
+    <p style="text-align:center;font-size:.82rem;color:var(--flask-d)">The bent O with its two lone pairs (the "rabbit ears") — common to all three families.</p>
+  </div>
+</section>
+
+<!-- ============ ALCOHOLS ============ -->
+<section id="alcohol">
+  <div class="sec-head"><span class="sec-num">1</span><h2>Structure of Alcohols</h2></div>
+  <div class="card">
+    <p>General formula <span class="term">R–OH</span>. The oxygen of the hydroxyl group has
+    <b>2 bond pairs + 2 lone pairs</b>, so the <span class="term">C–O–H unit is not linear</span> — it is bent.</p>
+    <h3>Hybridisation &amp; the C–O bond</h3>
+    <ul class="clean">
+      <li>The C–O bond is formed by overlap of an <mark>sp³ orbital of carbon</mark> with an
+        <mark>sp³ orbital of oxygen</mark>.</li>
+      <li>The <span class="term">C–O–H bond angle</span> is <b>slightly less than the tetrahedral angle</b>
+        (109°28′). In methanol it is <span class="term">108.5°</span>.</li>
+      <li><b>Why less than tetrahedral?</b> Greater repulsion of the oxygen lone pairs squeezes the bond pairs together.</li>
+    </ul>
+    <div class="rxn">
+      C–O–H angle (methanol) = <b>108.5°</b> &nbsp;·&nbsp; C–O bond length = <b>142 pm</b> &nbsp;·&nbsp; sp³(C)–sp³(O)
+    </div>
+<div class="diagram">
+  <svg viewBox="0 0 360 230" role="img" aria-label="Methanol structure showing C-O-H angle 108.5 degrees and C-O bond length 142 pm">
+    <!-- C atom -->
+    <circle cx="120" cy="150" r="18" fill="#cfe9df" stroke="#0f5f4c" stroke-width="1.5"/>
+    <text x="120" y="156" text-anchor="middle" font-size="16" font-family="Courier New" font-weight="bold" fill="#06231d">C</text>
+    <!-- three H on carbon -->
+    <line x1="120" y1="150" x2="70" y2="120" stroke="#1a2b2f" stroke-width="2.5"/>
+    <line x1="120" y1="150" x2="80" y2="185" stroke="#1a2b2f" stroke-width="2.5"/>
+    <line x1="120" y1="150" x2="120" y2="205" stroke="#1a2b2f" stroke-width="2.5"/>
+    <circle cx="64" cy="116" r="11" fill="#2b50aa"/><text x="64" y="120" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <circle cx="74" cy="190" r="11" fill="#2b50aa"/><text x="74" y="194" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <circle cx="120" cy="211" r="11" fill="#2b50aa"/><text x="120" y="215" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <!-- C-O bond -->
+    <line x1="138" y1="150" x2="222" y2="118" stroke="#1a2b2f" stroke-width="2.5"/>
+    <text x="180" y="120" text-anchor="middle" font-size="11" font-family="Courier New" font-weight="bold" fill="#9b2226" transform="rotate(-21 180 120)">142 pm</text>
+    <!-- O atom -->
+    <circle cx="240" cy="110" r="17" fill="#e07a5f"/><text x="240" y="116" text-anchor="middle" font-size="15" font-family="Courier New" font-weight="bold" fill="#3a1d00">O</text>
+    <!-- lone pairs on O -->
+    <circle cx="232" cy="84" r="3" fill="#2b50aa"/><circle cx="240" cy="80" r="3" fill="#2b50aa"/>
+    <circle cx="250" cy="80" r="3" fill="#2b50aa"/><circle cx="258" cy="84" r="3" fill="#2b50aa"/>
+    <!-- O-H bond -->
+    <line x1="252" y1="124" x2="300" y2="170" stroke="#1a2b2f" stroke-width="2.5"/>
+    <circle cx="308" cy="178" r="11" fill="#2b50aa"/><text x="308" y="182" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <!-- angle arc at O between C-O and O-H -->
+    <path d="M 222 122 A 22 22 0 0 0 256 128" fill="none" stroke="#d98324" stroke-width="2"/>
+    <text x="243" y="150" text-anchor="middle" font-size="12" font-family="Courier New" font-weight="bold" fill="#d98324">108.5°</text>
+  </svg>
+  <p class="dcap">Methanol (CH₃OH): the C–O–H angle is <b>108.5°</b> — just below tetrahedral because the oxygen lone pairs repel the bond pairs. C–O bond length = 142 pm; sp³(C)–sp³(O).</p>
+</div>
+
+    <p>Because oxygen is more electronegative than carbon and hydrogen, the C–O and O–H bonds are polar, so
+    alcohols have a <b>net dipole moment</b>. <span class="term">Methanol μ = 1.71 D</span>. The
+    <b>electron-releasing alkyl group</b> pushes electron density toward oxygen, which keeps the dipole relatively large.</p>
+  </div>
+</section>
+
+<!-- ============ PHENOLS ============ -->
+<section id="phenol">
+  <div class="sec-head"><span class="sec-num">2</span><h2>Structure of Phenols</h2></div>
+  <div class="card">
+    <p>In phenol the –OH is attached to an <span class="term">aromatic ring</span>. This single change —
+    the carbon is now part of a benzene ring — alters the hybridisation and every number.</p>
+    <h3>Hybridisation &amp; the C–O bond</h3>
+    <ul class="clean">
+      <li>The C–O bond is formed by overlap of an <mark>sp² orbital of carbon</mark> (ring carbon) with an
+        <mark>sp³ orbital of oxygen</mark>.</li>
+      <li>The <span class="term">C–O–H bond angle in phenol is 109°</span>.</li>
+      <li>The <span class="term">C–O bond length in phenol is 136 pm</span> — <b>shorter</b> than in methanol (142 pm).</li>
+      <li><b>Why shorter?</b> The unshared (lone) pair of oxygen is <mark>conjugated with the ring</mark>, giving the
+        C–O bond <b>partial double-bond character</b>, which shortens it.</li>
+    </ul>
+    <div class="rxn">
+      C–O–H angle (phenol) = <b>109°</b> &nbsp;·&nbsp; C–O bond length = <b>136 pm</b> &nbsp;·&nbsp; sp²(C)–sp³(O)
+    </div>
+<div class="diagram">
+  <svg viewBox="0 0 380 240" role="img" aria-label="Phenol structure showing benzene ring, C-O-H angle 109 degrees and C-O bond length 136 pm">
+    <!-- benzene ring (hexagon) -->
+    <polygon points="70,120 100,70 158,70 188,120 158,170 100,170" fill="none" stroke="#1a2b2f" stroke-width="2.5"/>
+    <circle cx="129" cy="120" r="30" fill="none" stroke="#1a2b2f" stroke-width="1.6"/>
+    <!-- ipso carbon (top-right vertex) -> C-O bond -->
+    <line x1="188" y1="120" x2="262" y2="100" stroke="#1a2b2f" stroke-width="2.5"/>
+    <text x="222" y="98" text-anchor="middle" font-size="11" font-family="Courier New" font-weight="bold" fill="#9b2226" transform="rotate(-15 222 98)">136 pm</text>
+    <!-- O -->
+    <circle cx="280" cy="96" r="17" fill="#e07a5f"/><text x="280" y="102" text-anchor="middle" font-size="15" font-family="Courier New" font-weight="bold" fill="#3a1d00">O</text>
+    <!-- lone pairs -->
+    <circle cx="272" cy="70" r="3" fill="#2b50aa"/><circle cx="280" cy="66" r="3" fill="#2b50aa"/>
+    <circle cx="290" cy="66" r="3" fill="#2b50aa"/><circle cx="298" cy="70" r="3" fill="#2b50aa"/>
+    <!-- O-H bond -->
+    <line x1="292" y1="110" x2="338" y2="156" stroke="#1a2b2f" stroke-width="2.5"/>
+    <circle cx="346" cy="164" r="11" fill="#2b50aa"/><text x="346" y="168" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <!-- angle arc -->
+    <path d="M 262 108 A 22 22 0 0 0 296 114" fill="none" stroke="#d98324" stroke-width="2"/>
+    <text x="282" y="138" text-anchor="middle" font-size="12" font-family="Courier New" font-weight="bold" fill="#d98324">109°</text>
+    <!-- partial double bond hint: dashed arc from ring into C-O -->
+    <path d="M 180 132 Q 210 128 234 116" fill="none" stroke="#1f8a70" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <text x="150" y="205" text-anchor="middle" font-size="9.5" font-family="Courier New" fill="#1f8a70">lone pair conjugates with ring → partial C=O</text>
+  </svg>
+  <p class="dcap">Phenol (C₆H₅OH): C–O–H angle = <b>109°</b>; the ring carbon is sp², so C–O = 136 pm (shortest), shortened by conjugation of the O lone pair with the ring (partial double-bond character).</p>
+</div>
+
+    <p><span class="term">Phenol μ = 1.54 D</span> — <b>smaller</b> than methanol (1.71 D). This is because the
+    <mark>phenyl group is electron-withdrawing</mark> (pulls electron density away from oxygen, into the ring),
+    in contrast to the electron-releasing alkyl group in alcohols.</p>
+  </div>
+</section>
+
+<!-- ============ ETHERS ============ -->
+<section id="ether">
+  <div class="sec-head"><span class="sec-num">3</span><h2>Structure of Ethers</h2></div>
+  <div class="card">
+    <p>Ethers are <span class="term">R–O–R′</span>. The oxygen is <mark>sp³ hybridised</mark>: two sp³ orbitals
+    form <b>σ bonds</b> to the two alkyl groups, and the other two sp³ orbitals hold the <b>two lone pairs</b>.</p>
+    <h3>Bond angle &amp; why it deviates</h3>
+    <ul class="clean">
+      <li>The four electron pairs (2 bond + 2 lone) take up a <b>tetrahedral arrangement</b>, but the
+        <span class="term">C–O–C angle is not exactly 109°28′</span>.</li>
+      <li>The deviation here is caused by <mark>repulsion between the two alkyl groups</mark>:
+        <b>bulkier the alkyl groups, greater the repulsion, and larger the deviation</b> in angle.</li>
+      <li>In dimethyl ether the <span class="term">C–O–C angle is 111.7°</span> — opened up
+        <i>above</i> tetrahedral by the bulky methyls.</li>
+    </ul>
+    <div class="rxn">
+      C–O–C angle (dimethyl ether) = <b>111.7°</b> &nbsp;·&nbsp; C–O bond length = <b>141 pm</b> (≈ same as alcohols) &nbsp;·&nbsp; sp³ O
+    </div>
+<div class="diagram">
+  <svg viewBox="0 0 380 230" role="img" aria-label="Dimethyl ether structure showing C-O-C angle 111.7 degrees and C-O bond length 141 pm">
+    <!-- O at top centre -->
+    <circle cx="190" cy="80" r="17" fill="#e07a5f"/><text x="190" y="86" text-anchor="middle" font-size="15" font-family="Courier New" font-weight="bold" fill="#3a1d00">O</text>
+    <!-- lone pairs above O -->
+    <circle cx="182" cy="54" r="3" fill="#2b50aa"/><circle cx="190" cy="50" r="3" fill="#2b50aa"/>
+    <circle cx="190" cy="50" r="3" fill="#2b50aa"/><circle cx="198" cy="54" r="3" fill="#2b50aa"/>
+    <!-- left C -->
+    <line x1="176" y1="92" x2="100" y2="140" stroke="#1a2b2f" stroke-width="2.5"/>
+    <text x="120" y="104" text-anchor="middle" font-size="11" font-family="Courier New" font-weight="bold" fill="#9b2226" transform="rotate(32 120 104)">141 pm</text>
+    <circle cx="90" cy="147" r="18" fill="#cfe9df" stroke="#0f5f4c" stroke-width="1.5"/><text x="90" y="153" text-anchor="middle" font-size="16" font-family="Courier New" font-weight="bold" fill="#06231d">C</text>
+    <!-- right C -->
+    <line x1="204" y1="92" x2="280" y2="140" stroke="#1a2b2f" stroke-width="2.5"/>
+    <circle cx="290" cy="147" r="18" fill="#cfe9df" stroke="#0f5f4c" stroke-width="1.5"/><text x="290" y="153" text-anchor="middle" font-size="16" font-family="Courier New" font-weight="bold" fill="#06231d">C</text>
+    <!-- H's on left C (3) -->
+    <line x1="90" y1="147" x2="48" y2="120" stroke="#1a2b2f" stroke-width="2"/><circle cx="42" cy="116" r="10" fill="#2b50aa"/><text x="42" y="120" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <line x1="90" y1="147" x2="52" y2="180" stroke="#1a2b2f" stroke-width="2"/><circle cx="46" cy="186" r="10" fill="#2b50aa"/><text x="46" y="190" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <line x1="90" y1="147" x2="90" y2="195" stroke="#1a2b2f" stroke-width="2"/><circle cx="90" cy="201" r="10" fill="#2b50aa"/><text x="90" y="205" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <!-- H's on right C (3) -->
+    <line x1="290" y1="147" x2="332" y2="120" stroke="#1a2b2f" stroke-width="2"/><circle cx="338" cy="116" r="10" fill="#2b50aa"/><text x="338" y="120" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <line x1="290" y1="147" x2="328" y2="180" stroke="#1a2b2f" stroke-width="2"/><circle cx="334" cy="186" r="10" fill="#2b50aa"/><text x="334" y="190" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <line x1="290" y1="147" x2="290" y2="195" stroke="#1a2b2f" stroke-width="2"/><circle cx="290" cy="201" r="10" fill="#2b50aa"/><text x="290" y="205" text-anchor="middle" font-size="9" font-family="Courier New" font-weight="bold" fill="#fff">H</text>
+    <!-- angle arc at O between the two C-O bonds -->
+    <path d="M 174 94 A 24 24 0 0 0 206 94" fill="none" stroke="#d98324" stroke-width="2"/>
+    <text x="190" y="124" text-anchor="middle" font-size="12" font-family="Courier New" font-weight="bold" fill="#d98324">111.7°</text>
+  </svg>
+  <p class="dcap">Dimethyl ether (CH₃–O–CH₃): the C–O–C angle is <b>111.7°</b> — opened <i>above</i> tetrahedral by repulsion between the two bulky methyl groups. C–O bond length = 141 pm; sp³ oxygen.</p>
+</div>
+
+    <p>Thus ethers have a <b>bent structure</b> and a <b>dipole moment μ &gt; 0</b> — they are <b>polar</b>.
+    <span class="term">Diethyl ether μ = 1.18 D</span>; <span class="term">dimethyl ether μ = 1.3 D</span>.</p>
+
+    <div class="infonote">
+      <div class="infonote-head">💡 Two different "why the angle deviates" stories — don't confuse them</div>
+      <ul class="clean" style="margin-bottom:0">
+        <li><b>Alcohol (C–O–H, 108.5°):</b> angle is <i>less</i> than tetrahedral because <b>lone pair–bond pair
+          repulsion</b> squeezes the bonds together.</li>
+        <li><b>Ether (C–O–C, 111.7°):</b> angle is <i>more</i> than tetrahedral because <b>bulky alkyl–alkyl
+          repulsion</b> pushes the two carbons apart.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <div class="sec-head"><span class="sec-num">4</span><h2>Side-by-side: the exam data table</h2></div>
+  <div class="card">
+    <table class="cmp-table">
+      <tr><th>Property</th><th>Alcohol (methanol)</th><th>Phenol</th><th>Ether (dimethyl)</th></tr>
+      <tr><td>O hybridisation</td><td>sp³</td><td>sp³</td><td>sp³</td></tr>
+      <tr><td>C hybridisation (bonded to O)</td><td>sp³</td><td>sp² (ring C)</td><td>sp³</td></tr>
+      <tr><td>Bond angle</td><td>C–O–H = 108.5°</td><td>C–O–H = 109°</td><td>C–O–C = 111.7°</td></tr>
+      <tr><td>C–O bond length</td><td>142 pm</td><td>136 pm (shortest)</td><td>141 pm</td></tr>
+      <tr><td>Dipole moment</td><td>1.71 D</td><td>1.54 D</td><td>1.3 D (diethyl 1.18 D)</td></tr>
+      <tr><td>Reason for angle</td><td>lp–bp repulsion (↓)</td><td>lp–bp repulsion</td><td>alkyl–alkyl repulsion (↑)</td></tr>
+      <tr><td>Key effect</td><td>alkyl = electron releasing</td><td>phenyl = electron withdrawing; C–O has partial double bond</td><td>bulkier alkyl → bigger deviation</td></tr>
+    </table>
+    <div class="compare">
+      <div class="col al"><h3>Alcohol</h3><ul>
+        <li>sp³(C)–sp³(O)</li><li>108.5°, 142 pm</li><li>μ = 1.71 D</li><li>alkyl releases e⁻</li></ul></div>
+      <div class="col ph"><h3>Phenol</h3><ul>
+        <li>sp²(C)–sp³(O)</li><li>109°, 136 pm (short)</li><li>μ = 1.54 D</li><li>phenyl withdraws e⁻; partial C=O</li></ul></div>
+      <div class="col et"><h3>Ether</h3><ul>
+        <li>sp³ O, bent</li><li>111.7°, 141 pm</li><li>μ = 1.3 D</li><li>alkyl–alkyl repulsion</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 1: ANGLE LAB (slider) ============ -->
+<section id="angle">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 1 · Bond-Angle Lab</h2></div>
+  <div class="game">
+    <h3><span class="ico">📐</span>Drag the angle and hit each real molecule's value</h3>
+    <p>Drag the slider <b>or tap a preset</b> to open and close the C–O–X angle. As you land on each textbook value, that molecule lights up. Collect all three.</p>
+    <div class="angle-wrap" style="margin-top:14px">
+      <svg id="angleSvg" viewBox="0 0 240 200" role="img" aria-label="Adjustable bond angle around oxygen">
+        <!-- oxygen -->
+        <circle cx="120" cy="70" r="16" fill="#e07a5f"/>
+        <text x="120" y="75" text-anchor="middle" font-size="14" font-family="Courier New" font-weight="bold" fill="#3a1d00">O</text>
+        <!-- lone pairs (rabbit ears) -->
+        <g class="lp-bob">
+          <circle cx="110" cy="44" r="3" fill="#2b50aa"/><circle cx="118" cy="40" r="3" fill="#2b50aa"/>
+          <circle cx="122" cy="40" r="3" fill="#2b50aa"/><circle cx="130" cy="44" r="3" fill="#2b50aa"/>
+        </g>
+        <!-- two bonds (rotated by JS) -->
+        <line id="bondL" x1="120" y1="70" x2="70" y2="150" stroke="#1a2b2f" stroke-width="3"/>
+        <line id="bondR" x1="120" y1="70" x2="170" y2="150" stroke="#1a2b2f" stroke-width="3"/>
+        <circle id="atomL" cx="70" cy="150" r="13" fill="#cfe9df"/>
+        <text id="atomLt" x="70" y="155" text-anchor="middle" font-size="11" font-family="Courier New" font-weight="bold" fill="#06231d">C</text>
+        <circle id="atomR" cx="170" cy="150" r="13" fill="#cfe9df"/>
+        <text id="atomRt" x="170" y="155" text-anchor="middle" font-size="11" font-family="Courier New" font-weight="bold" fill="#06231d">C</text>
+        <!-- angle arc -->
+        <path id="angleArc" d="" fill="none" stroke="var(--amber)" stroke-width="2"/>
+        <text id="angleTxt" x="120" y="115" text-anchor="middle" font-size="12" font-family="Courier New" font-weight="bold" fill="var(--amber)">111.7°</text>
+      </svg>
+      <div>
+        <input type="range" id="angleSlider" min="100" max="120" value="111.7" step="0.1" oninput="updateAngle(this.value)" aria-label="Bond angle">
+        <div class="angle-read"><span id="angleBig">111.7</span>°</div>
+        <div style="text-align:center;margin-bottom:8px">
+          <button class="btn ghost" style="padding:6px 10px;font-size:.76rem" onclick="setAngle(108.5)">108.5°</button>
+          <button class="btn ghost" style="padding:6px 10px;font-size:.76rem" onclick="setAngle(109)">109°</button>
+          <button class="btn ghost" style="padding:6px 10px;font-size:.76rem" onclick="setAngle(111.7)">111.7°</button>
+        </div>
+        <ul class="angle-targets" id="angleTargets">
+          <li data-ang="108.5" data-x="C–O–H"><b>108.5°</b> — methanol (alcohol) · sp³(C)–sp³(O)</li>
+          <li data-ang="109" data-x="C–O–H"><b>109°</b> — phenol · sp²(C)–sp³(O)</li>
+          <li data-ang="111.7" data-x="C–O–C"><b>111.7°</b> — dimethyl ether · sp³ O</li>
+        </ul>
+        <div class="angle-msg" id="angleMsg">Drag to 108.5°, 109°, and 111.7°.</div>
+        <button class="btn ghost" onclick="resetAngle()" style="margin-top:8px">⟲ Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 2: DRAG & DROP SORT FACTS ============ -->
+<section id="dragdrop">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 2 · Sort the Facts</h2></div>
+  <div class="game">
+    <h3><span class="ico">🧪</span>Sort each fact into alcohol, phenol, or ether</h3>
+    <p><b>Tap a fact to pick it up</b> (it gets an amber outline and the beakers light up), <b>then tap a
+    beaker to drop it in</b>. Tap a placed fact to pick it up again. Sort all 12, then check.</p>
+    <div class="dd-wrap" style="margin-top:14px">
+      <div>
+        <p style="font-family:'Courier New';font-size:.8rem">FACT BANK</p>
+        <div class="dd-bank" id="ddBank"></div>
+      </div>
+      <div class="bins3">
+        <div class="bin al" data-bin="al"><h4>🍶 Alcohol</h4></div>
+        <div class="bin ph" data-bin="ph"><h4>🟣 Phenol</h4></div>
+        <div class="bin et" data-bin="et"><h4>🔵 Ether</h4></div>
+      </div>
+    </div>
+    <button class="btn amber" onclick="checkDD()">Check answers</button>
+    <button class="btn ghost" onclick="resetDD()">Reset</button>
+    <div class="feedback" id="ddFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 3: MATCH ============ -->
+<section id="match">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 3 · Match the Number</h2></div>
+  <div class="game">
+    <h3><span class="ico">🔗</span>Tap a property, then its correct value</h3>
+    <p>Five pairs of bond angles, lengths and dipole moments. Wrong pairs shake; correct pairs lock green.</p>
+    <div class="match-grid" id="matchGrid" style="margin-top:14px"></div>
+    <button class="btn ghost" onclick="resetMatch()" style="margin-top:10px">⟲ Reset</button>
+    <div class="feedback" id="matchFb"></div>
+  </div>
+</section>
+
+<!-- ============ GAME 4: FLASHCARDS ============ -->
+<section id="flash">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 4 · Rapid-Fire Flashcards</h2></div>
+  <div class="game">
+    <h3><span class="ico">🃏</span>Tap to flip · 12 key facts</h3>
+    <div class="deck" style="margin-top:14px">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="face front" id="cardFront"></div>
+        <div class="face back" id="cardBack"></div>
+      </div>
+      <div class="deck-nav">
+        <button class="btn ghost" onclick="prevCard()">← Prev</button>
+        <span class="mono" id="cardCount"></span>
+        <button class="btn" onclick="nextCard()">Next →</button>
+      </div>
+      <div style="text-align:center"><button class="btn ghost" onclick="resetCards()" style="margin-top:10px">⟲ Back to first card</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 5: CROSSWORD ============ -->
+<section id="crossword">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 5 · Structure Crossword</h2></div>
+  <div class="game">
+    <h3><span class="ico">📝</span>Fill the grid using the clues</h3>
+    <div class="cw-layout" style="margin-top:14px">
+      <div class="cw-grid" id="cwGrid"></div>
+      <div class="cw-clues">
+        <div id="cwClues"></div>
+        <button class="btn amber" onclick="checkCW()" style="margin-top:12px">Check</button>
+        <button class="btn ghost" onclick="revealCW()">Reveal</button>
+        <button class="btn ghost" onclick="resetCW()">⟲ Reset</button>
+        <div class="feedback" id="cwFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME 6: IDENTIFY (type quiz) ============ -->
+<section id="identify">
+  <div class="sec-head"><span class="sec-num">▶</span><h2>Game 6 · Which Family?</h2></div>
+  <div class="game">
+    <h3><span class="ico">🏷️</span>Read each clue and tap alcohol, phenol, or ether</h3>
+    <p>Eight clues — identify which family each describes.</p>
+    <div id="atQuiz" style="margin-top:14px"></div>
+    <button class="btn ghost" onclick="resetAT()" style="margin-top:10px">⟲ Reset</button>
+    <div class="feedback" id="atFb"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL EXAM ============ -->
+<section id="exam">
+  <div class="sec-head"><span class="sec-num">✓</span><h2>Final Exam · <span id="examCount">22</span> Questions</h2></div>
+  <div class="card">
+    <p class="lead">JEE Mains + NEET level. Each question explains itself after you answer.
+    Tags: <span class="q-tag" style="float:none">RECALL</span>
+    <span class="q-tag" style="float:none">CONCEPT</span>
+    <span class="q-tag" style="float:none">JEE/NEET-TRAP</span></p>
+  </div>
+  <div id="quizHolder"></div>
+  <div class="scorebar"><span>SCORE</span>
+    <span style="display:flex;align-items:center;gap:14px">
+      <button class="btn ghost" onclick="resetQuiz()" style="padding:6px 12px;font-size:.74rem;color:var(--paper);border-color:var(--paper)">⟲ Reset quiz</button>
+      <span><span id="scoreNum">0</span> / <span id="scoreTotal">22</span></span>
+    </span></div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  ⚗️ Structure of Alcohols, Phenols &amp; Ethers · Interactive JEE/NEET module · Built from Comprehensive Chemistry (XII)<br>
+  Tip: master the data table — almost every exam question here is a single number or a single "why".
+</footer>
+
+<script>
+/* progress bar */
+const pbar=document.getElementById('progressBar');
+addEventListener('scroll',()=>{const h=document.documentElement;
+  pbar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+
+/* hero bubbles */
+(function(){const c=document.getElementById('bubbles');
+  for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bubble';
+    const s=8+Math.random()*46;b.style.width=b.style.height=s+'px';
+    b.style.left=Math.random()*100+'%';b.style.animationDuration=(8+Math.random()*12)+'s';
+    b.style.animationDelay=(-Math.random()*12)+'s';c.appendChild(b);}})();
+
+/* overview molecules: bent O with lone pairs, 3 families */
+function bentMol(title,leftLabel,rightLabel,angleTxt){
+  return `<div style="background:#0d2a25;border-radius:14px;padding:14px;text-align:center;color:#cfe9df;width:210px">
+    <svg class="spin" width="150" height="120" viewBox="0 0 150 120">
+      <circle cx="75" cy="42" r="14" fill="#e07a5f"/>
+      <text x="75" y="47" text-anchor="middle" font-size="13" font-family="Courier New" font-weight="bold" fill="#3a1d00">O</text>
+      <circle cx="66" cy="20" r="3" fill="#2b50aa"/><circle cx="74" cy="16" r="3" fill="#2b50aa"/>
+      <circle cx="76" cy="16" r="3" fill="#2b50aa"/><circle cx="84" cy="20" r="3" fill="#2b50aa"/>
+      <line x1="75" y1="42" x2="40" y2="92" stroke="#9fd8c6" stroke-width="3"/>
+      <line x1="75" y1="42" x2="110" y2="92" stroke="#9fd8c6" stroke-width="3"/>
+      <circle cx="40" cy="92" r="12" fill="#cfe9df"/><text x="40" y="96" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#06231d">${leftLabel}</text>
+      <circle cx="110" cy="92" r="12" fill="#cfe9df"/><text x="110" y="96" text-anchor="middle" font-size="10" font-family="Courier New" font-weight="bold" fill="#06231d">${rightLabel}</text>
+      <text x="75" y="78" text-anchor="middle" font-size="9" font-family="Courier New" fill="#d98324" font-weight="bold">${angleTxt}</text>
+    </svg>
+    <b>${title}</b></div>`;
+}
+document.getElementById('molStage').innerHTML=
+  bentMol('Alcohol (C–O–H)','C','H','108.5°')+
+  bentMol('Phenol (C–O–H)','Ar','H','109°')+
+  bentMol('Ether (C–O–C)','C','C','111.7°');
+
+/* ===== GAME 1: angle slider ===== */
+const angleTargetsData=[108.5,109,111.7];
+const hitAngles=new Set();
+function setAngle(v){               // called by preset buttons
+  const s=document.getElementById('angleSlider');
+  s.value=String(v); updateAngle(v);
+}
+function updateAngle(v){
+  v=Math.round(parseFloat(v)*10)/10;     // snap to 0.1 so floats compare cleanly
+  document.getElementById('angleBig').textContent=v.toFixed(1);
+  document.getElementById('angleTxt').textContent=v.toFixed(1)+'°';
+  const ox=120, oy=70, len=80;
+  const half=v/2*Math.PI/180;
+  const lx=ox - Math.sin(half)*len, ly=oy + Math.cos(half)*len;
+  const rx=ox + Math.sin(half)*len, ry=oy + Math.cos(half)*len;
+  document.getElementById('bondL').setAttribute('x2',lx);document.getElementById('bondL').setAttribute('y2',ly);
+  document.getElementById('bondR').setAttribute('x2',rx);document.getElementById('bondR').setAttribute('y2',ry);
+  document.getElementById('atomL').setAttribute('cx',lx);document.getElementById('atomL').setAttribute('cy',ly);
+  document.getElementById('atomLt').setAttribute('x',lx);document.getElementById('atomLt').setAttribute('y',ly+4);
+  document.getElementById('atomR').setAttribute('cx',rx);document.getElementById('atomR').setAttribute('cy',ry);
+  document.getElementById('atomRt').setAttribute('x',rx);document.getElementById('atomRt').setAttribute('y',ry+4);
+  const ar=34;
+  const ax1=ox - Math.sin(half)*ar, ay1=oy + Math.cos(half)*ar;
+  const ax2=ox + Math.sin(half)*ar, ay2=oy + Math.cos(half)*ar;
+  document.getElementById('angleArc').setAttribute('d',`M ${ax1} ${ay1} A ${ar} ${ar} 0 0 0 ${ax2} ${ay2}`);
+
+  // always update the atom labels to the nearest family (teaching cue)
+  const near=angleTargetsData.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);
+  const lbl = near===109 ? ['Ar','H'] : near===111.7 ? ['C','C'] : ['C','H'];
+  document.getElementById('atomLt').textContent=lbl[0];
+  document.getElementById('atomRt').textContent=lbl[1];
+
+  // light up any target within a forgiving window, and keep it lit
+  [...document.querySelectorAll('#angleTargets li')].forEach(li=>{
+    const t=parseFloat(li.dataset.ang);
+    if(Math.abs(v-t)<=0.3){ hitAngles.add(t); }
+    if(hitAngles.has(t)) li.classList.add('hit');
+  });
+  const msg=document.getElementById('angleMsg');
+  if(hitAngles.size===3){msg.textContent='✓ All three angles found! Notice the ether (111.7°) opens ABOVE tetrahedral, while the alcohol (108.5°) closes below it.';msg.style.color='var(--flask-d)';}
+  else{msg.textContent=hitAngles.size+' / 3 found — drag to a value, or tap a preset below.';msg.style.color='var(--amber)';}
+}
+updateAngle(111.7);
+function resetAngle(){hitAngles.clear();
+  document.querySelectorAll('#angleTargets li').forEach(li=>li.classList.remove('hit'));
+  document.getElementById('angleSlider').value='105';updateAngle(105);
+  document.getElementById('angleMsg').textContent='Drag to 108.5°, 109°, and 111.7° (or tap a preset).';
+  document.getElementById('angleMsg').style.color='var(--amber)';}
+
+/* ===== GAME 2: drag & drop sort facts ===== */
+const ddData=[
+ {t:'sp²(C)–sp³(O) overlap',bin:'ph'},
+ {t:'C–O length 136 pm (shortest)',bin:'ph'},
+ {t:'μ = 1.54 D',bin:'ph'},
+ {t:'Phenyl withdraws electrons',bin:'ph'},
+ {t:'sp³(C)–sp³(O) overlap',bin:'al'},
+ {t:'C–O–H angle 108.5°',bin:'al'},
+ {t:'μ = 1.71 D',bin:'al'},
+ {t:'C–O length 142 pm',bin:'al'},
+ {t:'C–O–C angle 111.7°',bin:'et'},
+ {t:'Bulky-alkyl repulsion widens angle',bin:'et'},
+ {t:'μ = 1.3 D (dimethyl)',bin:'et'},
+ {t:'C–O length 141 pm',bin:'et'}
+];
+let selChip=null;
+function buildDD(){
+  const bank=document.getElementById('ddBank');bank.innerHTML='';
+  document.querySelectorAll('.bin').forEach(b=>b.querySelectorAll('.chip').forEach(c=>c.remove()));
+  ddData.map(d=>d).sort(()=>Math.random()-.5).forEach(d=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=d.t;c.dataset.bin=d.bin;
+    c.addEventListener('click',e=>{e.stopPropagation();selectChip(c)});
+    bank.appendChild(c);
+  });
+  selChip=null;
+}
+function selectChip(c){
+  const wrap=document.querySelector('#dragdrop .dd-wrap');
+  if(selChip===c){c.classList.remove('sel');selChip=null;wrap.classList.remove('armed');return;}
+  document.querySelectorAll('#dragdrop .chip').forEach(x=>x.classList.remove('sel'));
+  c.classList.add('sel');selChip=c;wrap.classList.add('armed');
+}
+function placeIn(target){
+  if(!selChip)return false;
+  selChip.classList.remove('sel','correct','wrong');
+  target.appendChild(selChip);selChip=null;
+  document.querySelector('#dragdrop .dd-wrap').classList.remove('armed');
+  return true;
+}
+document.querySelectorAll('#dragdrop .bin').forEach(bin=>{
+  bin.addEventListener('click',()=>{ if(selChip) placeIn(bin); });
+});
+(function(){const bank=document.getElementById('ddBank');
+  bank.addEventListener('click',e=>{ if(selChip && e.target===bank) placeIn(bank); });
+})();
+function checkDD(){
+  let right=0,total=ddData.length,placed=0;
+  document.querySelectorAll('#dragdrop .bin').forEach(bin=>{
+    bin.querySelectorAll('.chip').forEach(c=>{
+      placed++;c.classList.remove('correct','wrong');
+      if(c.dataset.bin===bin.dataset.bin){c.classList.add('correct');right++;}
+      else c.classList.add('wrong');
+    });
+  });
+  const fb=document.getElementById('ddFb');
+  if(placed===0){fb.className='feedback no';fb.textContent='Tap a fact to pick it up, then tap a beaker to drop it in.';return;}
+  fb.className='feedback '+(right===total?'ok':'no');
+  fb.textContent=right===total?'✓ All '+total+' facts sorted correctly!':right+' / '+total+' correct'+(placed<total?' ('+(total-placed)+' still in the bank)':'')+' — fix the red chips.';
+}
+function resetDD(){document.getElementById('ddFb').textContent='';buildDD();}
+buildDD();
+
+/* ===== GAME 3: match ===== */
+const pairs=[
+ {l:'C–O–H angle in methanol',r:'108.5°'},
+ {l:'C–O–C angle in dimethyl ether',r:'111.7°'},
+ {l:'C–O length in phenol',r:'136 pm'},
+ {l:'Dipole moment of methanol',r:'1.71 D'},
+ {l:'Dipole moment of phenol',r:'1.54 D'}
+];
+let selLeft=null,matched=0;
+function buildMatch(){
+  const g=document.getElementById('matchGrid');g.innerHTML='';matched=0;selLeft=null;
+  const L=pairs.map((p,i)=>({txt:p.l,id:i,side:'L'}));
+  const R=pairs.map((p,i)=>({txt:p.r,id:i,side:'R'})).sort(()=>Math.random()-.5);
+  [L,R].forEach(arr=>arr.forEach(o=>{
+    const d=document.createElement('div');d.className='match-item';d.textContent=o.txt;d.dataset.id=o.id;d.dataset.side=o.side;
+    d.onclick=()=>pick(d);g.appendChild(d);
+  }));
+}
+function pick(d){
+  if(d.classList.contains('done'))return;
+  if(d.dataset.side==='L'){document.querySelectorAll('.match-item[data-side=L]').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');selLeft=d;return;}
+  if(!selLeft)return;
+  if(selLeft.dataset.id===d.dataset.id){
+    selLeft.classList.add('done');d.classList.add('done');selLeft.classList.remove('sel');selLeft=null;matched++;
+    if(matched===pairs.length){const fb=document.getElementById('matchFb');fb.className='feedback ok';fb.textContent='✓ All 5 numbers matched!';}
+  }else{
+    d.classList.add('err');const s=selLeft;setTimeout(()=>{d.classList.remove('err');s.classList.remove('sel');},350);selLeft=null;
+    const fb=document.getElementById('matchFb');fb.className='feedback no';fb.textContent='Not a match — try again.';
+  }
+}
+buildMatch();
+function resetMatch(){document.getElementById('matchFb').textContent='';buildMatch();}
+
+/* ===== GAME 4: flashcards ===== */
+const cards=[
+ ['Hybridisation of O in alcohols, phenols and ethers?','Always sp³'],
+ ['C–O bond in alcohol is formed by overlap of…','sp³(C) with sp³(O)'],
+ ['C–O bond in phenol is formed by overlap of…','sp²(C ring) with sp³(O)'],
+ ['C–O–H angle in methanol?','108.5° (less than 109°28′)'],
+ ['Why is the alcohol C–O–H angle below tetrahedral?','Lone pair–bond pair repulsion of oxygen'],
+ ['C–O–H angle in phenol?','109°'],
+ ['C–O bond length: methanol vs phenol?','142 pm vs 136 pm (phenol shorter)'],
+ ['Why is phenol C–O shorter than methanol?','Lone pair conjugates with ring → partial double-bond character'],
+ ['C–O–C angle in dimethyl ether?','111.7° (more than tetrahedral)'],
+ ['Why does the ether angle open above tetrahedral?','Repulsion between the bulky alkyl groups'],
+ ['Dipole moments: methanol vs phenol?','1.71 D vs 1.54 D (phenol smaller)'],
+ ['Why is phenol\u2019s dipole smaller than methanol\u2019s?','Phenyl is electron-withdrawing; alkyl is electron-releasing']
+];
+let ci=0,flipped=false;
+function renderCard(){
+  document.getElementById('cardFront').textContent=cards[ci][0];
+  document.getElementById('cardBack').textContent=cards[ci][1];
+  document.getElementById('cardCount').textContent=(ci+1)+' / '+cards.length;
+  flipped=false;document.getElementById('flashcard').classList.remove('flip');
+}
+function flipCard(){flipped=!flipped;document.getElementById('flashcard').classList.toggle('flip',flipped);}
+function nextCard(){ci=(ci+1)%cards.length;renderCard();}
+function prevCard(){ci=(ci-1+cards.length)%cards.length;renderCard();}
+function resetCards(){ci=0;renderCard();}
+renderCard();
+
+/* ===== GAME 5: crossword (verified interlock) ===== */
+const cw={cols:6,rows:6,words:[
+  {num:1,dir:'across',row:0,col:0,ans:'PHENOL',clue:'–OH on an aromatic ring; C–O = 136 pm, μ = 1.54 D'},
+  {num:2,dir:'down',row:0,col:0,ans:'POLAR',clue:'All three families are ___ (μ > 0) because of the bent O'},
+  {num:3,dir:'down',row:0,col:2,ans:'ETHER',clue:'R–O–R′ family; C–O–C angle = 111.7°'},
+  {num:4,dir:'down',row:0,col:4,ans:'OXYGEN',clue:'The central sp³ atom with two lone pairs in all three families'}
+]};
+function buildCW(){
+  const grid=document.getElementById('cwGrid');
+  grid.style.gridTemplateColumns=`repeat(${cw.cols},32px)`;
+  const cells={},nums={};
+  cw.words.forEach(w=>{for(let i=0;i<w.ans.length;i++){
+    const r=w.dir==='across'?w.row:w.row+i, c=w.dir==='across'?w.col+i:w.col;
+    cells[r+'_'+c]=w.ans[i]; if(i===0&&!nums[r+'_'+c])nums[r+'_'+c]=w.num;}});
+  grid.innerHTML='';
+  for(let r=0;r<cw.rows;r++)for(let c=0;c<cw.cols;c++){
+    const cell=document.createElement('div');cell.className='cw-cell';const key=r+'_'+c;
+    if(cells[key]){const inp=document.createElement('input');inp.maxLength=1;inp.dataset.ans=cells[key];cell.appendChild(inp);
+      if(nums[key]){const n=document.createElement('span');n.className='cw-num';n.textContent=nums[key];cell.appendChild(n);}}
+    else cell.classList.add('block');
+    grid.appendChild(cell);
+  }
+  const ac=cw.words.filter(w=>w.dir==='across').map(w=>`<li><b>${w.num}.</b> ${w.clue} <span class="mono">(${w.ans.length})</span></li>`).join('');
+  const dn=cw.words.filter(w=>w.dir==='down').map(w=>`<li><b>${w.num}.</b> ${w.clue} <span class="mono">(${w.ans.length})</span></li>`).join('');
+  document.getElementById('cwClues').innerHTML=`<h4>Across</h4><ol>${ac}</ol><h4>Down</h4><ol>${dn}</ol>`;
+}
+function checkCW(){
+  let all=true,filled=0;
+  document.querySelectorAll('.cw-cell input').forEach(i=>{if(i.value)filled++;
+    const ok=i.value.toUpperCase()===i.dataset.ans;i.parentElement.classList.toggle('correct',ok);if(!ok)all=false;});
+  const fb=document.getElementById('cwFb');
+  if(filled===0){fb.className='feedback no';fb.textContent='Type some answers first!';return;}
+  fb.className='feedback '+(all?'ok':'no');
+  fb.textContent=all?'✓ Crossword solved — every letter correct!':'Some letters are off. Green cells are correct.';
+}
+function revealCW(){document.querySelectorAll('.cw-cell input').forEach(i=>{i.value=i.dataset.ans;i.parentElement.classList.add('correct');});
+  const fb=document.getElementById('cwFb');fb.className='feedback';fb.textContent='Answers revealed.';}
+function resetCW(){document.querySelectorAll('.cw-cell input').forEach(i=>{i.value='';i.parentElement.classList.remove('correct');});
+  const fb=document.getElementById('cwFb');fb.className='feedback';fb.textContent='';}
+buildCW();
+
+/* ===== GAME 6: identify family ===== */
+const atTypes=['Alcohol','Phenol','Ether'];
+const atClues=[
+  {clue:'C–O bond formed by sp²(C)–sp³(O) overlap',ans:'Phenol'},
+  {clue:'C–O–C bond angle of 111.7°',ans:'Ether'},
+  {clue:'C–O–H angle of 108.5°, C–O length 142 pm',ans:'Alcohol'},
+  {clue:'Shortest C–O bond (136 pm) due to ring conjugation',ans:'Phenol'},
+  {clue:'Angle deviation caused by bulky alkyl–alkyl repulsion',ans:'Ether'},
+  {clue:'Dipole moment 1.71 D; alkyl releases electrons',ans:'Alcohol'},
+  {clue:'Smaller dipole (1.54 D) due to electron-withdrawing group',ans:'Phenol'},
+  {clue:'Two sp³ orbitals of O make σ bonds, two hold lone pairs',ans:'Ether'}
+];
+let atSolved=0;
+function buildAT(){
+  const box=document.getElementById('atQuiz');box.innerHTML='';atSolved=0;
+  atClues.forEach((c,i)=>{
+    const card=document.createElement('div');card.className='quiz-card';card.style.padding='14px';
+    card.innerHTML=`<div class="q-text" style="font-size:.95rem">${i+1}. ${c.clue}</div><div class="at-opts"></div>`;
+    const opts=card.querySelector('.at-opts');
+    atTypes.forEach(t=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=t;
+      b.onclick=()=>{if(b.disabled)return;[...opts.children].forEach(x=>x.disabled=true);
+        if(t===c.ans){b.classList.add('correct');atSolved++;
+          if(atSolved===atClues.length){const fb=document.getElementById('atFb');fb.className='feedback ok';fb.textContent='✓ All 8 identified correctly!';}}
+        else{b.classList.add('wrong');[...opts.children].forEach(x=>{if(x.textContent===c.ans)x.classList.add('correct');});}
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(card);
+  });
+}
+buildAT();
+function resetAT(){document.getElementById('atFb').textContent='';buildAT();}
+
+/* ===== FINAL EXAM ===== */
+const quiz=[
+ {q:'In alcohols, the C–O bond is formed by the overlap of:',o:['sp³(C) and sp³(O)','sp²(C) and sp³(O)','sp³(C) and sp²(O)','sp(C) and sp³(O)'],a:0,tag:'RECALL',e:'In alcohols an sp³ orbital of carbon overlaps an sp³ orbital of oxygen.'},
+ {q:'In phenol, the C–O bond is formed by the overlap of:',o:['sp³(C) and sp³(O)','sp²(C) and sp³(O)','sp²(C) and sp²(O)','sp(C) and sp(O)'],a:1,tag:'JEE/NEET-TRAP',e:'The ring carbon is sp²; oxygen stays sp³. So phenol = sp²(C)–sp³(O).'},
+ {q:'The C–O–H bond angle in methanol is:',o:['104.5°','108.5°','111.7°','120°'],a:1,tag:'RECALL',e:'Methanol C–O–H = 108.5°, slightly less than the tetrahedral 109°28′.'},
+ {q:'The C–O–H bond angle in alcohols is slightly LESS than 109°28′ because of:',o:['Greater repulsion of oxygen lone pairs on bond pairs','Bulky alkyl–alkyl repulsion','sp² hybridisation of oxygen','Hydrogen bonding'],a:0,tag:'CONCEPT',e:'Lone pair–bond pair repulsion squeezes the bond pairs, lowering the angle below tetrahedral.'},
+ {q:'The C–O–C bond angle in dimethyl ether is:',o:['104.5°','108.5°','109°28′','111.7°'],a:3,tag:'RECALL',e:'Dimethyl ether C–O–C = 111.7°, larger than tetrahedral.'},
+ {q:'The ether C–O–C angle is GREATER than the tetrahedral angle mainly because of:',o:['Lone pair–lone pair repulsion','Repulsion between the bulky alkyl groups','sp hybridisation of oxygen','Resonance with oxygen lone pair'],a:1,tag:'JEE/NEET-TRAP',e:'In ethers the deviation is from alkyl–alkyl repulsion, which OPENS the angle (bulkier alkyl → larger angle).'},
+ {q:'The C–O bond length in alcohols is about:',o:['136 pm','141 pm','142 pm','154 pm'],a:2,tag:'RECALL',e:'C–O in alcohols ≈ 142 pm.'},
+ {q:'The C–O bond length in phenol (≈136 pm) is shorter than in methanol because:',o:['Oxygen is sp² in phenol','The lone pair of O conjugates with the ring giving partial double-bond character','Phenol has hydrogen bonding','The C–O–H angle is larger'],a:1,tag:'CONCEPT',e:'Conjugation of the O lone pair into the ring gives the C–O partial double-bond character, shortening it.'},
+ {q:'Arrange C–O bond length: methanol, phenol, dimethyl ether.',o:['phenol < ether < methanol','methanol < ether < phenol','ether < phenol < methanol','phenol < methanol < ether'],a:0,tag:'JEE/NEET-TRAP',e:'136 (phenol) < 141 (ether) < 142 (methanol). Phenol is shortest due to conjugation.'},
+ {q:'The dipole moment of methanol is about:',o:['1.18 D','1.3 D','1.54 D','1.71 D'],a:3,tag:'RECALL',e:'Methanol μ ≈ 1.71 D.'},
+ {q:'The dipole moment of phenol (1.54 D) is SMALLER than methanol (1.71 D) because:',o:['Phenol is non-polar','Phenyl is electron-withdrawing while alkyl is electron-releasing','Phenol has no lone pairs','Phenol is linear'],a:1,tag:'CONCEPT',e:'The electron-withdrawing phenyl pulls electron density away from O, lowering the dipole; the alkyl in methanol releases electrons toward O.'},
+ {q:'The hybridisation of the oxygen atom in ethers is:',o:['sp','sp²','sp³','sp³d'],a:2,tag:'RECALL',e:'Ether oxygen is sp³: two σ bonds + two lone pairs in a tetrahedral arrangement.'},
+ {q:'In an ether, the four electron pairs around oxygen are arranged:',o:['Linearly','Trigonally','Tetrahedrally','Octahedrally'],a:2,tag:'CONCEPT',e:'Two bond pairs + two lone pairs → tetrahedral arrangement (though the C–O–C angle deviates).'},
+ {q:'Why do ethers have a non-zero dipole moment (μ > 0)?',o:['They are linear and symmetric','They have a bent structure so bond dipoles do not cancel','Oxygen is non-electronegative','They contain only C–H bonds'],a:1,tag:'CONCEPT',e:'The bent C–O–C means the two C–O bond dipoles do not cancel → net μ > 0, so ethers are polar.'},
+ {q:'The C–O bond length in ethers (≈141 pm) compared with alcohols (≈142 pm) is:',o:['Much longer','Much shorter','Almost the same','Exactly double'],a:2,tag:'RECALL',e:'The ether C–O length (141 pm) is almost the same as in alcohols (142 pm).'},
+ {q:'For ethers R–O–R′, increasing the bulk of the alkyl groups will:',o:['Decrease the C–O–C angle','Increase the C–O–C angle (more deviation)','Not change the angle','Make oxygen sp hybridised'],a:1,tag:'JEE/NEET-TRAP',e:'Bulkier alkyl groups repel more, so the C–O–C angle deviates more (opens up further).'},
+ {q:'In phenol the C–O–H bond angle is:',o:['104.5°','108.5°','109°','111.7°'],a:2,tag:'RECALL',e:'C–O–H in phenol = 109°.'},
+ {q:'Which species has the SHORTEST C–O bond?',o:['Methanol','Dimethyl ether','Phenol','Ethanol'],a:2,tag:'CONCEPT',e:'Phenol (136 pm) is shortest because of ring conjugation / partial double-bond character.'},
+ {q:'The bent (angular) shape around oxygen in alcohols/ethers is best explained by:',o:['Two lone pairs + two bond pairs on a roughly tetrahedral oxygen','A linear sp-hybridised oxygen','A trigonal planar oxygen','No lone pairs on oxygen'],a:0,tag:'CONCEPT',e:'Two lone pairs and two bond pairs around an sp³ oxygen force a bent geometry.'},
+ {q:'Which statement is CORRECT?',o:['Ethers are non-polar because C–O–C is linear','Phenol has a larger dipole moment than methanol','The alkyl group in alcohols is electron-releasing','Oxygen in ethers is sp² hybridised'],a:2,tag:'JEE/NEET-TRAP',e:'The alkyl group is electron-releasing (raising methanol\u2019s dipole). Ethers are bent/polar; phenol\u2019s dipole is smaller; ether O is sp³.'},
+ {q:'The partial double-bond character of the C–O bond is a feature specifically of:',o:['Methanol','Dimethyl ether','Phenol','Ethanol'],a:2,tag:'CONCEPT',e:'Only in phenol does the O lone pair conjugate with the aromatic ring, giving partial double-bond character.'},
+ {q:'Which set correctly matches dimethyl ether?',o:['C–O–C 111.7°, C–O 141 pm, μ 1.3 D','C–O–C 108.5°, C–O 142 pm, μ 1.71 D','C–O–H 109°, C–O 136 pm, μ 1.54 D','C–O–C 104.5°, C–O 154 pm, μ 0 D'],a:0,tag:'RECALL',e:'Dimethyl ether: angle 111.7°, length 141 pm, dipole 1.3 D (diethyl ether is 1.18 D).'}
+];
+let score=0,answered=0;
+const holder=document.getElementById('quizHolder');
+document.getElementById('examCount').textContent=quiz.length;
+document.getElementById('scoreTotal').textContent=quiz.length;
+function buildQuiz(){
+  score=0;answered=0;holder.innerHTML='';
+  document.getElementById('scoreNum').textContent='0';
+  quiz.forEach((item,qi)=>{
+    const card=document.createElement('div');card.className='quiz-card';
+    card.innerHTML=`<span class="q-tag">${item.tag}</span><div class="q-num">Q${qi+1}</div>
+      <div class="q-text">${item.q}</div><div class="opts"></div>
+      <div class="explain" id="exp${qi}"><b>Why:</b> ${item.e}</div>`;
+    const opts=card.querySelector('.opts');
+    item.o.forEach((txt,oi)=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=txt;
+      b.onclick=()=>{
+        if(b.disabled)return;
+        [...opts.children].forEach(x=>x.disabled=true);
+        if(oi===item.a){b.classList.add('correct');score++;document.getElementById('scoreNum').textContent=score;}
+        else{b.classList.add('wrong');opts.children[item.a].classList.add('correct');}
+        document.getElementById('exp'+qi).classList.add('show');
+        answered++; if(answered===quiz.length)celebrate();
+      };
+      opts.appendChild(b);
+    });
+    holder.appendChild(card);
+  });
+}
+buildQuiz();
+function resetQuiz(){buildQuiz();const ex=document.getElementById('exam');if(ex.scrollIntoView)ex.scrollIntoView({behavior:'smooth'});}
+
+/* confetti */
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const colors=['#1f8a70','#d98324','#caa24a','#9b2226','#2b50aa'];
+  for(let i=0;i<70;i++){const d=document.createElement('div');d.className='confetti';
+    d.style.left=Math.random()*100+'vw';d.style.top='-20px';
+    d.style.background=colors[i%colors.length];d.style.transform='rotate('+Math.random()*360+'deg)';
+    d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);
+    const dur=2000+Math.random()*1500;
+    d.animate([{transform:d.style.transform,top:'-20px',opacity:1},
+      {top:window.innerHeight+'px',opacity:.9,transform:'rotate('+Math.random()*720+'deg)'}],
+      {duration:dur,easing:'cubic-bezier(.3,.6,.5,1)'}).onfinish=()=>d.remove();
+  }
+}
+
+/* scroll reveal for diagrams */
+(function(){
+  const diags=document.querySelectorAll('.diagram');
+  if(!('IntersectionObserver'in window)){diags.forEach(d=>d.classList.add('revealed'));return;}
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');io.unobserve(e.target);}});},{threshold:.15});
+  diags.forEach(d=>io.observe(d));
+})();
+</script>
+</body>
+</html>
